@@ -1,4 +1,5 @@
 import logging
+import re
 import sqlite3
 import time
 from dataclasses import dataclass
@@ -12,6 +13,22 @@ from digest.config import settings
 from digest.storage.models import ProductUpdate
 
 logger = logging.getLogger(__name__)
+
+# OpenRouter's embedding endpoint 403s with "Request blocked by content filter:
+# [TYPE]" on text containing PII-shaped substrings — even innocuous example
+# ones in a code sample, like a placeholder email or a fake credit-card number
+# used to illustrate a product's own data-masking feature. Strip the common
+# shapes before embedding; the stored source_text is left untouched since only
+# the embedding input needs to pass the filter.
+_EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+_CREDIT_CARD_RE = re.compile(r"\b(?:\d[ -]?){13,19}\b")
+
+
+def _sanitize_for_embedding(text: str) -> str:
+    text = _EMAIL_RE.sub("[email]", text)
+    text = _CREDIT_CARD_RE.sub("[redacted]", text)
+    return text
+
 
 _CREATE_ITEMS = """
 CREATE TABLE IF NOT EXISTS vec_items (
@@ -135,7 +152,7 @@ class VecClient:
         ):
             with attempt:
                 resp = self._openai.embeddings.create(
-                    input=text,
+                    input=_sanitize_for_embedding(text),
                     model=settings.openrouter_embedding_model,
                 )
                 embedding = resp.data[0].embedding
@@ -158,7 +175,7 @@ class VecClient:
         ):
             with attempt:
                 resp = self._openai.embeddings.create(
-                    input=texts,
+                    input=[_sanitize_for_embedding(t) for t in texts],
                     model=settings.openrouter_embedding_model,
                 )
                 embeddings = [d.embedding for d in sorted(resp.data, key=lambda d: d.index)]
@@ -176,24 +193,32 @@ class VecClient:
     # ------------------------------------------------------------------
 
     def upsert(self, update: ProductUpdate, vec_id: str, *, progress: str = "") -> None:
-        # vec0 virtual tables don't support ON CONFLICT, so delete + insert.
-        self._conn.execute("DELETE FROM vec_embeddings WHERE id = ?", (vec_id,))
-        self._conn.execute("DELETE FROM vec_items WHERE id = ?", (vec_id,))
+        try:
+            # vec0 virtual tables don't support ON CONFLICT, so delete + insert.
+            self._conn.execute("DELETE FROM vec_embeddings WHERE id = ?", (vec_id,))
+            self._conn.execute("DELETE FROM vec_items WHERE id = ?", (vec_id,))
 
-        embedding = self._embed(update.source_text, title=update.title, progress=progress)
+            embedding = self._embed(update.source_text, title=update.title, progress=progress)
 
-        self._conn.execute(
-            """INSERT INTO vec_items (id, url, company, category, title, scraped_at, published_date, summary, source_text)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            (vec_id, update.url, update.company, update.category, update.title,
-             update.scraped_at, update.published_date, update.summary, update.source_text),
-        )
-        self._conn.execute(
-            "INSERT INTO vec_embeddings (id, embedding) VALUES (?, ?)",
-            (vec_id, sqlite_vec.serialize_float32(embedding)),
-        )
-        self._conn.commit()
-        logger.debug("VecClient upsert: id=%s url=%s", vec_id, update.url)
+            self._conn.execute(
+                """INSERT INTO vec_items (id, url, company, category, title, scraped_at, published_date, summary, source_text)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (vec_id, update.url, update.company, update.category, update.title,
+                 update.scraped_at, update.published_date, update.summary, update.source_text),
+            )
+            self._conn.execute(
+                "INSERT INTO vec_embeddings (id, embedding) VALUES (?, ?)",
+                (vec_id, sqlite_vec.serialize_float32(embedding)),
+            )
+            self._conn.commit()
+            logger.debug("VecClient upsert: id=%s url=%s", vec_id, update.url)
+        except Exception:
+            # Roll back the pending DELETEs — otherwise this connection holds
+            # an uncommitted write lock on the shared sqlite file for the rest
+            # of the run, and every other connection's writes (e.g. ArticleDB)
+            # start failing with "database is locked".
+            self._conn.rollback()
+            raise
 
     # ------------------------------------------------------------------
     # Chunk upsert (for RAG)
@@ -209,34 +234,40 @@ class VecClient:
         if not chunks:
             return 0
 
-        # Remove existing chunks for this article from both tables
-        existing_ids = [
-            r[0] for r in self._conn.execute(
-                "SELECT id FROM vec_chunk_items WHERE article_id = ?", (article_id,)
-            ).fetchall()
-        ]
-        for cid in existing_ids:
-            self._conn.execute("DELETE FROM vec_chunk_embeddings WHERE id = ?", (cid,))
-        self._conn.execute("DELETE FROM vec_chunk_items WHERE article_id = ?", (article_id,))
+        try:
+            # Remove existing chunks for this article from both tables
+            existing_ids = [
+                r[0] for r in self._conn.execute(
+                    "SELECT id FROM vec_chunk_items WHERE article_id = ?", (article_id,)
+                ).fetchall()
+            ]
+            for cid in existing_ids:
+                self._conn.execute("DELETE FROM vec_chunk_embeddings WHERE id = ?", (cid,))
+            self._conn.execute("DELETE FROM vec_chunk_items WHERE article_id = ?", (article_id,))
 
-        embeddings = self._embed_batch(chunks, title=update.title, progress=progress)
+            embeddings = self._embed_batch(chunks, title=update.title, progress=progress)
 
-        for i, (chunk_text, embedding) in enumerate(zip(chunks, embeddings)):
-            chunk_id = f"{article_id}_c{i}"
-            self._conn.execute(
-                """INSERT INTO vec_chunk_items
-                   (id, article_id, url, company, category, title, published_date, chunk_index, chunk_text)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                (chunk_id, article_id, update.url, update.company, update.category,
-                 update.title, update.published_date, i, chunk_text),
-            )
-            self._conn.execute(
-                "INSERT INTO vec_chunk_embeddings (id, embedding) VALUES (?, ?)",
-                (chunk_id, sqlite_vec.serialize_float32(embedding)),
-            )
-        self._conn.commit()
-        logger.debug("VecClient upsert_chunks: %d chunks for article_id=%s", len(chunks), article_id)
-        return len(chunks)
+            for i, (chunk_text, embedding) in enumerate(zip(chunks, embeddings)):
+                chunk_id = f"{article_id}_c{i}"
+                self._conn.execute(
+                    """INSERT INTO vec_chunk_items
+                       (id, article_id, url, company, category, title, published_date, chunk_index, chunk_text)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (chunk_id, article_id, update.url, update.company, update.category,
+                     update.title, update.published_date, i, chunk_text),
+                )
+                self._conn.execute(
+                    "INSERT INTO vec_chunk_embeddings (id, embedding) VALUES (?, ?)",
+                    (chunk_id, sqlite_vec.serialize_float32(embedding)),
+                )
+            self._conn.commit()
+            logger.debug("VecClient upsert_chunks: %d chunks for article_id=%s", len(chunks), article_id)
+            return len(chunks)
+        except Exception:
+            # See upsert() — an uncommitted transaction here holds a write
+            # lock on the shared sqlite file for the rest of the run.
+            self._conn.rollback()
+            raise
 
     # ------------------------------------------------------------------
     # Search
