@@ -43,6 +43,10 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    /* Replace the browser's dark blue/purple on links in dark mode. :where() adds no
+       specificity, so class-based link and badge colors still win. */
+    :where(html:not([data-theme="light"]) a:link)    { color: var(--link); }
+    :where(html:not([data-theme="light"]) a:visited) { color: #c3a6ff; }
     body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: var(--text); background: var(--bg); }
     h1 { border-bottom: 2px solid var(--border); padding-bottom: .5rem; margin-bottom: .75rem; }
     .top-bar { display: flex; align-items: center; margin-bottom: 1.5rem; }
