@@ -127,12 +127,16 @@ class OcientScraper(BaseScraper):
         cutoff = (datetime.now(timezone.utc) - timedelta(days=settings.max_article_age_days)).date()
         seen: set[str] = set()
         urls: list[tuple[str, Category]] = []
+        blocked_count = 0
         for u in self._urls_from_sitemap(_BLOG_SITEMAP_URL, cutoff):
             if any(blocked in u for blocked in _BLOG_BLOCKLIST):
+                blocked_count += 1
                 continue
             if u not in seen:
                 seen.add(u)
                 urls.append((u, "blog"))
+        if blocked_count:
+            logger.info("ocient: %d blog URL(s) excluded by blocklist", blocked_count)
         for u in self._urls_from_sitemap(_NEWS_SITEMAP_URL, cutoff):
             if u not in seen:
                 seen.add(u)
