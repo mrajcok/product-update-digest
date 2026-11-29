@@ -123,6 +123,11 @@ def _scraper_infos(scrapers: list) -> list[dict]:
     return [{"company": s.company, "sources": s.sources, "exclusions": s.exclusions} for s in scrapers]
 
 
+def _coverage_infos() -> list[dict]:
+    """Coverage for the published site, which spans every company regardless of --site."""
+    return _scraper_infos(_build_scrapers(None))
+
+
 def _scrape_and_cache(scraper, db: ArticleDB, limit: int, category: str | None = None) -> list[ScrapedPage]:
     """Run scraper, persist each page to scraped_articles + article_text cache, return pages."""
     pages = scraper.run(db, limit=limit, category=category)
@@ -287,13 +292,13 @@ def _run_vector(args: argparse.Namespace, db: ArticleDB) -> None:
 
 def _run_render(args: argparse.Namespace, db: ArticleDB) -> None:
     publisher = GitHubPagesPublisher(db)
-    publisher.render_from_db(_DRY_RUN_DIR, _scraper_infos(_build_scrapers(args.site)), limit=args.limit)
+    publisher.render_from_db(_DRY_RUN_DIR, _coverage_infos(), limit=args.limit)
     logger.info("[stage:render] HTML written to %s — review, then run --publish", _DRY_RUN_DIR)
 
 
 def _run_publish(args: argparse.Namespace, db: ArticleDB) -> None:
     publisher = GitHubPagesPublisher(db)
-    publisher.publish(_scraper_infos(_build_scrapers(args.site)))
+    publisher.publish(_coverage_infos())
 
 
 def _run_full_pipeline(args: argparse.Namespace, db: ArticleDB) -> None:
@@ -346,7 +351,7 @@ def _run_full_pipeline(args: argparse.Namespace, db: ArticleDB) -> None:
 
     if new_updates:
         logger.info("Publishing %d updates to GitHub Pages", len(new_updates))
-        publisher.publish(_scraper_infos(scrapers))
+        publisher.publish(_coverage_infos())
     else:
         logger.info("No new updates — skipping publish")
 
