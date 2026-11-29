@@ -160,6 +160,27 @@ class TestBlogUrlsFromTagPage:
         assert scraper._blog_urls_from_tag_page() == []
 
 
+_FEED_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <item><title>Agent Collaboration</title><link>https://www.paloaltonetworks.com/blog/security-operations/by-category/</link><category>Cortex XSIAM</category></item>
+  <item><title>Protecting AI with Cortex XSIAM</title><link>https://www.paloaltonetworks.com/blog/security-operations/by-title/</link></item>
+  <item><title>Cortex XDR news</title><link>https://www.paloaltonetworks.com/blog/security-operations/unrelated/</link><category>Cortex XDR</category></item>
+</channel></rss>"""
+
+
+class TestBlogUrlsFromFeed:
+    def test_matches_category_or_title(self, scraper, mocker):
+        mocker.patch.object(scraper, "_fetch_with_httpx", return_value=_FEED_XML)
+        assert scraper._blog_urls_from_feed() == [
+            "https://www.paloaltonetworks.com/blog/security-operations/by-category/",
+            "https://www.paloaltonetworks.com/blog/security-operations/by-title/",
+        ]
+
+    def test_returns_empty_on_fetch_error(self, scraper, mocker):
+        mocker.patch.object(scraper, "_fetch_with_httpx", side_effect=Exception("network error"))
+        assert scraper._blog_urls_from_feed() == []
+
+
 class TestHandleUrlset:
     def test_filters_press_xsiam_urls(self, scraper, mocker):
         from datetime import date

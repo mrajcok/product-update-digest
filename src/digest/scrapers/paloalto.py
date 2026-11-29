@@ -29,10 +29,13 @@ _PRESS_DATE_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Blog posts: scraped from the XSIAM tag page (static HTML, no JS required).
-# The tag page lists XSIAM-tagged posts; blog post URLs don't contain "xsiam"
-# in the slug, so sitemap URL-pattern filtering misses them entirely.
-_BLOG_TAG_URL = "https://www.paloaltonetworks.com/blog/tag/xsiam/"
+# Blog posts come from two places, since blog post URLs often don't contain
+# "xsiam" in the slug and sitemap URL-pattern filtering would miss them:
+#   - the Cortex XSIAM tag page (static HTML), which doesn't list every tagged post
+#   - the Security Operations RSS feed, filtered to XSIAM by category or title
+# (The older /blog/tag/xsiam/ tag has had no new posts since August 2026.)
+_BLOG_TAG_URL = "https://www.paloaltonetworks.com/blog/tag/cortex-xsiam/"
+_BLOG_FEED_URL = "https://www.paloaltonetworks.com/blog/security-operations/feed/"
 
 # Blog article URL pattern: full absolute URL, at least 3 path segments after
 # /blog/ (category + slug), no /category/, /author/, or /tag/ in the path.
@@ -61,6 +64,7 @@ class PaloAltoScraper(BaseScraper):
     company = "xsiam"
     sources = [
         f"{_BLOG_TAG_URL} — XSIAM-tagged blog posts",
+        f"{_BLOG_FEED_URL} — blog posts with XSIAM in a category or the title",
         f"{_MAIN_SITEMAP_URL} — press releases filtered for /company/press/ + XSIAM",
     ]
     exclusions = [f"URLs from {d} (JS-rendered portal, no scrapeable content)" for d in _BLOCKED_DOMAINS]
@@ -81,7 +85,7 @@ class PaloAltoScraper(BaseScraper):
         seen: set[str] = set()
         urls: list[tuple[str, Category]] = []
 
-        for u in self._blog_urls_from_tag_page():
+        for u in self._blog_urls_from_tag_page() + self._blog_urls_from_feed():
             if any(d in u for d in _BLOCKED_DOMAINS):
                 continue
             if u not in seen:
@@ -120,6 +124,24 @@ class PaloAltoScraper(BaseScraper):
                 urls.append(href)
 
         logger.info("xsiam: discovered %d blog URL(s) from tag page", len(urls))
+        return urls
+
+    def _blog_urls_from_feed(self) -> list[str]:
+        """Return XSIAM article URLs from the Security Operations RSS feed (recent posts only)."""
+        try:
+            root = ET.fromstring(self._fetch_with_httpx(_BLOG_FEED_URL))
+        except Exception:
+            logger.warning("xsiam: failed to read feed %s", _BLOG_FEED_URL, exc_info=True)
+            return []
+
+        urls: list[str] = []
+        for item in root.findall("channel/item"):
+            link = (item.findtext("link") or "").strip()
+            labels = [item.findtext("title") or "", *(c.text or "" for c in item.findall("category"))]
+            if _BLOG_ARTICLE_RE.match(link) and any(_XSIAM_RE.search(t) for t in labels):
+                urls.append(link)
+
+        logger.info("xsiam: discovered %d blog URL(s) from feed", len(urls))
         return urls
 
     def _urls_from_source(
