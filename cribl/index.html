@@ -83,7 +83,7 @@
     </label>
   </div>
   <h1>Cribl News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-03 06:00 AM EST</p>
+  <p class="generated-at">Generated 2026-12-04 06:01 AM EST</p>
   
   <p class="index-hint">Showing the most recent 30 articles — older articles are searchable in the vector database.</p>
   
@@ -94,16 +94,33 @@
   <div class="card">
     <div class="meta">
       <span>blog</span>
+      <span> · 2026-12-03</span>
+    </div>
+    <h3><a href="https://cribl.io/blog/cribl-fireworks-ai-telemetry-decisions-bench-joins-the-specialized-intelligence-index/" target="_blank" rel="noopener">Cribl × Fireworks AI: Telemetry Decisions Bench joins the Specialized Intelligence Index | Cribl</a></h3>
+    
+    <div class="summary"><p>Cribl has partnered with Fireworks AI to add the Telemetry Decisions Bench to the Specialized Intelligence Index (SII).</p>
+<ul>
+<li>The Telemetry Decisions Bench evaluates decision models – as opposed to generative models – on tasks common in IT and security, covering 39 task types across 10 categories with over 4,800 questions.</li>
+<li>Evaluations now include 50 models, with Perplexity's pplx-decider v1.2 (26.1B) leading in accuracy at 94%, and Cribl’s own <code>cribl-decision-2-4B</code> achieving 86.5% accuracy with significantly reduced latency.</li>
+<li>The benchmark assesses not only accuracy, but also confidence calibration, decision latency, and inference cost for API-based models.</li>
+<li>Alongside the existing SecIT Bench (for generative models), these benchmarks aim to provide a more nuanced understanding of AI model performance for IT and security use cases, available through the Fireworks AI Specialized Intelligence Index.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
       <span> · 2026-12-01</span>
     </div>
     <h3><a href="https://cribl.io/blog/from-aws-telemetry-to-answers-three-cribl-apps-for-aws/" target="_blank" rel="noopener">From AWS telemetry to answers: Three Cribl Apps for AWS | Cribl</a></h3>
     
-    <div class="summary"><p>Cribl announced three new Apps for AWS – AWS Change Audit, AWS Lambda Monitoring, and Cloud Inventory – showcased at AWS re:Invent.</p>
+    <div class="summary"><p>Cribl has released three new Apps for AWS – Change Audit, Lambda Monitoring, and Cloud Inventory – showcased at AWS re:Invent.</p>
 <ul>
-<li>These Apps are built on Cribl’s app framework and utilize Cribl's patented distillation method to reduce telemetry volume, exemplified by reducing CloudTrail events by over 95% in testing.</li>
-<li>The <strong>AWS Change Audit</strong> app surfaces AWS changes, providing before-and-after resource configurations to identify drift, using data from CloudTrail.</li>
-<li><strong>AWS Lambda Monitoring</strong> combines Lambda logs and CloudWatch Metric Streams to identify cost and performance optimizations, specifically flagging potential overprovisioning based on p95 memory usage, without requiring code changes.</li>
-<li><strong>Cloud Inventory</strong> combines AWS resource inventory scans with change events from CloudTrail, offering a consolidated view of inventory, change activity, and an AI assistant (“Billy”) for resource searching and analysis.</li>
+<li>The Apps leverage Cribl’s patented distillation method to reduce telemetry volume, with testing showing a reduction of over 30,000 CloudTrail events to approximately 600.</li>
+<li>The AWS Change Audit App surfaces changes across AWS accounts and regions, providing before-and-after resource configuration details to identify drift.</li>
+<li>The AWS Lambda Monitoring App identifies potential overprovisioning in Lambda functions by analyzing memory usage (p95) without requiring code changes or agents.</li>
+<li>The Cloud Inventory App combines resource inventory scans with change events and features an AI assistant ("Billy") to find and summarize resources and activity.</li>
 </ul></div>
     
   </div>
@@ -115,11 +132,12 @@
     </div>
     <h3><a href="https://cribl.io/blog/architecting-the-ai-ready-soc-data-quality-is-the-biggest-barrier/" target="_blank" rel="noopener">Architecting the AI-ready SOC: Data quality is the biggest barrier | Cribl</a></h3>
     
-    <div class="summary"><ul>
-<li>Cribl highlights data quality as the primary barrier to successful AI-driven SOC operations, arguing that even the best AI models are limited by poor data.</li>
-<li>The article discusses practical solutions implemented by a customer using Cribl Stream, including rewriting timestamps to UTC to resolve inconsistencies and adding custom context to address internal terminology.</li>
-<li>Cribl advocates for treating telemetry data as a managed asset with normalization, schema standardization (like OCSF), enrichment, and deduplication <em>before</em> it reaches security tools.</li>
-<li>A data plane, positioned between data sources and destinations, is recommended for shaping, routing, and enriching data centrally, avoiding vendor lock-in and enabling consistent data quality.</li>
+    <div class="summary"><p>Cribl highlights that data quality, not just AI models, is the primary barrier to successful AI-driven SOC implementations.</p>
+<ul>
+<li>The article details how inconsistencies in data (field naming, timestamps, missing context, duplicates) hinder AI accuracy, potentially leading to false negatives in incident detection.</li>
+<li>Cribl customer successfully rewrote all event timestamps to UTC within Cribl Stream to resolve inconsistencies, mitigating risk with careful planning and ultimately improving analyst efficiency.</li>
+<li>Adding custom context, such as internal terminology, is crucial for AI to understand an organization’s specific environment and improve alert triage accuracy (reducing false alerts by 50% in one case).</li>
+<li>The recommendation is to treat telemetry data as a managed asset, normalizing it to a common schema (like OCSF) and enriching it <em>before</em> it reaches security tools, utilizing a data plane like Cribl to achieve this.</li>
 </ul></div>
     
   </div>
@@ -567,23 +585,6 @@
 <li>Cribl Detect, a complete SIEM solution built on the Cribl platform, is now available, promising up to 50% lower cost than traditional SIEMs by pricing on infrastructure and enabling AI-powered threat detection.</li>
 <li>The Cribl App Framework now supports over 150 apps created by Cribl, partners, and customers, accessible through the Cribl Marketplace, and is extensible with natural language development.</li>
 <li>Cribl is expanding its AI Platform for Telemetry beyond SIEM to include APM, AI SOC, AI Observability, CSPM, and DSPM, all sharing data and runtime environments for increased efficiency.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>press release</span>
-      <span> · 2026-09-29</span>
-    </div>
-    <h3><a href="https://cribl.io/news/cribl-launches-streamai-with-free-inference-giving-enterprises-control-over-ai-costs/" target="_blank" rel="noopener">Cribl Launches StreamAI with Free Inference, Giving Enterprises Control over AI Costs | Cribl</a></h3>
-    
-    <div class="summary"><p>Cribl launched StreamAI, an enterprise AI gateway designed to control AI costs and improve model efficiency.</p>
-<ul>
-<li>StreamAI includes a model router that automatically directs AI prompts to the most appropriate model based on cost and performance, leveraging insights from Cribl’s SecIT Bench research (showing up to a 20x cost range with only a 17% accuracy difference between models).</li>
-<li>The platform offers free inference when using automatic data routing to benchmarked AI models, aiming to eliminate unexpected token expenses.</li>
-<li>StreamAI incorporates built-in budget controls, circuit breakers, and security features (including bidirectional sensitive data redaction) to manage AI spend and protect sensitive data.</li>
-<li>It records all AI interactions as audit-ready telemetry for governance and visibility, and is designed to work with both proprietary and open-source models.</li>
 </ul></div>
     
   </div>

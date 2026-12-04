@@ -96,7 +96,7 @@
 </head>
 <body>
   <h1>Cribl, Ocient & XSIAM News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-03 06:00 AM EST</p>
+  <p class="generated-at">Generated 2026-12-04 06:01 AM EST</p>
   <div class="top-bar">
     <p class="index-hint">Showing the 3 most recent from each company — see <a href="cribl/">Cribl</a>, <a href="ocient/">Ocient</a>, and <a href="xsiam/">XSIAM</a> for more.</p>
     <label class="theme-toggle" title="Toggle light/dark theme">
@@ -111,16 +111,34 @@
     <div class="meta">
       <a href="cribl/" class="badge badge-cribl">Cribl</a>
       <span>blog</span>
+      <span> · 2026-12-03</span>
+    </div>
+    <h2><a href="https://cribl.io/blog/cribl-fireworks-ai-telemetry-decisions-bench-joins-the-specialized-intelligence-index/" target="_blank" rel="noopener">Cribl × Fireworks AI: Telemetry Decisions Bench joins the Specialized Intelligence Index | Cribl</a></h2>
+    
+    <div class="summary"><p>Cribl has partnered with Fireworks AI to add the Telemetry Decisions Bench to the Specialized Intelligence Index (SII).</p>
+<ul>
+<li>The Telemetry Decisions Bench evaluates decision models – as opposed to generative models – on tasks common in IT and security, covering 39 task types across 10 categories with over 4,800 questions.</li>
+<li>Evaluations now include 50 models, with Perplexity's pplx-decider v1.2 (26.1B) leading in accuracy at 94%, and Cribl’s own <code>cribl-decision-2-4B</code> achieving 86.5% accuracy with significantly reduced latency.</li>
+<li>The benchmark assesses not only accuracy, but also confidence calibration, decision latency, and inference cost for API-based models.</li>
+<li>Alongside the existing SecIT Bench (for generative models), these benchmarks aim to provide a more nuanced understanding of AI model performance for IT and security use cases, available through the Fireworks AI Specialized Intelligence Index.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <a href="cribl/" class="badge badge-cribl">Cribl</a>
+      <span>blog</span>
       <span> · 2026-12-01</span>
     </div>
     <h2><a href="https://cribl.io/blog/from-aws-telemetry-to-answers-three-cribl-apps-for-aws/" target="_blank" rel="noopener">From AWS telemetry to answers: Three Cribl Apps for AWS | Cribl</a></h2>
     
-    <div class="summary"><p>Cribl announced three new Apps for AWS – AWS Change Audit, AWS Lambda Monitoring, and Cloud Inventory – showcased at AWS re:Invent.</p>
+    <div class="summary"><p>Cribl has released three new Apps for AWS – Change Audit, Lambda Monitoring, and Cloud Inventory – showcased at AWS re:Invent.</p>
 <ul>
-<li>These Apps are built on Cribl’s app framework and utilize Cribl's patented distillation method to reduce telemetry volume, exemplified by reducing CloudTrail events by over 95% in testing.</li>
-<li>The <strong>AWS Change Audit</strong> app surfaces AWS changes, providing before-and-after resource configurations to identify drift, using data from CloudTrail.</li>
-<li><strong>AWS Lambda Monitoring</strong> combines Lambda logs and CloudWatch Metric Streams to identify cost and performance optimizations, specifically flagging potential overprovisioning based on p95 memory usage, without requiring code changes.</li>
-<li><strong>Cloud Inventory</strong> combines AWS resource inventory scans with change events from CloudTrail, offering a consolidated view of inventory, change activity, and an AI assistant (“Billy”) for resource searching and analysis.</li>
+<li>The Apps leverage Cribl’s patented distillation method to reduce telemetry volume, with testing showing a reduction of over 30,000 CloudTrail events to approximately 600.</li>
+<li>The AWS Change Audit App surfaces changes across AWS accounts and regions, providing before-and-after resource configuration details to identify drift.</li>
+<li>The AWS Lambda Monitoring App identifies potential overprovisioning in Lambda functions by analyzing memory usage (p95) without requiring code changes or agents.</li>
+<li>The Cloud Inventory App combines resource inventory scans with change events and features an AI assistant ("Billy") to find and summarize resources and activity.</li>
 </ul></div>
     
   </div>
@@ -133,29 +151,29 @@
     </div>
     <h2><a href="https://cribl.io/blog/architecting-the-ai-ready-soc-data-quality-is-the-biggest-barrier/" target="_blank" rel="noopener">Architecting the AI-ready SOC: Data quality is the biggest barrier | Cribl</a></h2>
     
-    <div class="summary"><ul>
-<li>Cribl highlights data quality as the primary barrier to successful AI-driven SOC operations, arguing that even the best AI models are limited by poor data.</li>
-<li>The article discusses practical solutions implemented by a customer using Cribl Stream, including rewriting timestamps to UTC to resolve inconsistencies and adding custom context to address internal terminology.</li>
-<li>Cribl advocates for treating telemetry data as a managed asset with normalization, schema standardization (like OCSF), enrichment, and deduplication <em>before</em> it reaches security tools.</li>
-<li>A data plane, positioned between data sources and destinations, is recommended for shaping, routing, and enriching data centrally, avoiding vendor lock-in and enabling consistent data quality.</li>
+    <div class="summary"><p>Cribl highlights that data quality, not just AI models, is the primary barrier to successful AI-driven SOC implementations.</p>
+<ul>
+<li>The article details how inconsistencies in data (field naming, timestamps, missing context, duplicates) hinder AI accuracy, potentially leading to false negatives in incident detection.</li>
+<li>Cribl customer successfully rewrote all event timestamps to UTC within Cribl Stream to resolve inconsistencies, mitigating risk with careful planning and ultimately improving analyst efficiency.</li>
+<li>Adding custom context, such as internal terminology, is crucial for AI to understand an organization’s specific environment and improve alert triage accuracy (reducing false alerts by 50% in one case).</li>
+<li>The recommendation is to treat telemetry data as a managed asset, normalizing it to a common schema (like OCSF) and enriching it <em>before</em> it reaches security tools, utilizing a data plane like Cribl to achieve this.</li>
 </ul></div>
     
   </div>
   
   <div class="card">
     <div class="meta">
-      <a href="cribl/" class="badge badge-cribl">Cribl</a>
+      <a href="ocient/" class="badge badge-ocient">Ocient</a>
       <span>blog</span>
-      <span> · 2026-11-24</span>
+      <span> · 2026-12-03</span>
     </div>
-    <h2><a href="https://cribl.io/blog/from-diagnose-to-dispatch-the-governance-layer-under-agentic-ops/" target="_blank" rel="noopener">From diagnose to dispatch: The governance layer under agentic ops | Cribl</a></h2>
+    <h2><a href="https://ocient.com/blog/bulk-commercial-data-the-value-is-in-the-overlay/" target="_blank" rel="noopener">Bulk Commercial Data: The value is in the overlay</a></h2>
     
-    <div class="summary"><p>Cribl’s governance capabilities, via Cribl Stream, demonstrably improve the effectiveness of an AI-powered operations agent (NeuBird) by controlling the data it accesses.</p>
-<ul>
-<li>Testing with NeuBird’s Production Ops Agent showed that governing telemetry with Cribl Stream—redacting sensitive data (like CVV numbers) and enriching events with ownership keys—resulted in faster, more accurate root cause analysis and automated dispatch to the correct team.</li>
-<li>Without governance, the agent accessed sensitive cardholder data and lacked context on service ownership, hindering remediation. With governance, the agent dropped the CVV, identified the owning team, and initiated a page within four minutes.</li>
-<li>Cribl Stream enriches events with metadata from sources like service catalogs, deployment feeds, and node topology, providing the agent with necessary context, rather than requiring it to perform these lookups independently.</li>
-<li>The testing leveraged Cribl Lake and Cribl Search to observe the differences between raw and governed telemetry, demonstrating the value of normalization and enrichment for AI-driven operations, specifically around service identification and incident ownership.</li>
+    <div class="summary"><ul>
+<li>Ocient highlights the importance of retaining full-detail, record-level data in bulk commercial data acquisitions to enable correlation across sources and time, even for questions not anticipated during initial data purchase.</li>
+<li>The core technical claim is that architectures which discard detail or tier data for cost reasons hinder analytical capabilities, specifically the ability to perform “overlays” – joining data from multiple sources to reveal hidden patterns.</li>
+<li>Key requirements for effective data overlays include shared identifiers, compatible schemas, aligned timestamps, and traceability to source data with versioning for reproducibility, critical for both human and AI-assisted analysis.</li>
+<li>Ocient advocates for keeping authorized data detail within a governed security boundary rather than relying solely on vendor APIs for cross-source queries at volume, emphasizing the importance of internal control and auditability, and previews a follow-up blog post on data foundation requirements and Ocient’s approach (using OcientAIQ).</li>
 </ul></div>
     
   </div>
@@ -192,18 +210,18 @@
   
   <div class="card">
     <div class="meta">
-      <a href="ocient/" class="badge badge-ocient">Ocient</a>
-      <span>press release</span>
-      <span> · 2026-11-05</span>
+      <a href="xsiam/" class="badge badge-xsiam">XSIAM</a>
+      <span>blog</span>
+      <span> · 2026-12-02</span>
     </div>
-    <h2><a href="https://ocient.com/newsroom/press-releases/ocient-raises-100m-in-series-c-funding/" target="_blank" rel="noopener">Ocient Raises $100M in Series C Funding to Advance Trusted AI Solutions for Petabyte-Scale Environments</a></h2>
+    <h2><a href="https://www.paloaltonetworks.com/blog/security-operations/leader-2026-gartner-magic-quadrant-isoc-cortex-xsiam/" target="_blank" rel="noopener">A Leader in the 2026 Gartner Magic Quadrant for Integrated Security Operations Center Systems - Palo Alto Networks Blog</a></h2>
     
-    <div class="summary"><p>Ocient secured $100M in Series C funding to accelerate development of its AI solutions.</p>
+    <div class="summary"><p>Palo Alto Networks’ Cortex XSIAM was named a Leader in the inaugural 2026 Gartner Magic Quadrant for Integrated Security Operations Center (ISOC) Systems.</p>
 <ul>
-<li>The funding round was co-led by BOKA Capital and OCA Ventures, bringing total funding to $260M.</li>
-<li>OcientAIQ Solutions are designed for agentic AI analytics on petabyte-scale data, focusing on industries requiring high-volume datasets.</li>
-<li>The OcientAIQ Unified Data Platform delivers governance, high-performance analytics, and reproducibility of results without extensive data movement.</li>
-<li>Key use cases include cybersecurity threat detection, compliance reporting, and building custom AI-ready data engines in industries like telecommunications and national security.</li>
+<li>Cortex XSIAM unifies SIEM, XDR, SOAR, threat intelligence, identity, and exposure management into a single platform.</li>
+<li>Version 4.0 introduces enterprise-aware AI agents and agent collaboration to automate investigations and response, potentially freeing up 30-40% of SOC staffing capacity.</li>
+<li>The platform supports natural language queries to generate custom XQL correlation rules, alongside 14,500+ built-in detections and 3,600+ machine learning models.</li>
+<li>Integration with Prisma AIRS extends security operations to protect enterprise AI, offering visibility into AI activity and risk identification.</li>
 </ul></div>
     
   </div>
@@ -238,23 +256,6 @@
 <li>Analysts can now "dispatch" AI agents to cases with specific prompts, allowing them to investigate, monitor, or act autonomously, potentially on a recurring schedule.</li>
 <li>Agent tasks and progress are tracked within the Case Resolution Center, categorizing activities as "In Progress," "Pending" (requiring human approval for sensitive actions), or "Completed."</li>
 <li>The feature offers shared case context, dynamic multi-agent dispatch, and shared visibility, enabling analysts to monitor agent interactions and maintain control during investigations.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <a href="xsiam/" class="badge badge-xsiam">XSIAM</a>
-      <span>blog</span>
-      <span> · 2026-11-13</span>
-    </div>
-    <h2><a href="https://www.paloaltonetworks.com/blog/security-operations/protecting-enterprise-ai-with-cortex-xsiam/" target="_blank" rel="noopener">The Next Evolution of the Agentic SOC: Protecting Enterprise AI - Palo Alto Networks Blog</a></h2>
-    
-    <div class="summary"><ul>
-<li>Palo Alto Networks announced enhancements to Cortex XSIAM 4.0 with native integration of Cortex Agentic Endpoint Security and Prisma AIRS to protect enterprise AI.</li>
-<li>Cortex Agentic Endpoint Security (available via Cortex XDR or a dedicated sensor) provides AI risk assessment, proactive governance, and runtime protection for AI endpoints, detecting malicious code and rogue agents.</li>
-<li>The Prisma AIRS integration within Cortex XSIAM unifies AI threats with broader enterprise context, correlating AI runtime security and supply chain telemetry with existing security data to improve threat detection and response.</li>
-<li>These features extend visibility and control to AI agents, models, and related artifacts, enabling security teams to investigate AI-specific threats and automate response across the security ecosystem.</li>
 </ul></div>
     
   </div>

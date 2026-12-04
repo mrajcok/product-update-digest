@@ -83,13 +83,29 @@
     </label>
   </div>
   <h1>Ocient News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-03 06:00 AM EST</p>
+  <p class="generated-at">Generated 2026-12-04 06:01 AM EST</p>
   
   <p class="index-hint">Showing the most recent 30 articles — older articles are searchable in the vector database.</p>
   
 
   
   <h2 class="month">December 2026</h2>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-03</span>
+    </div>
+    <h3><a href="https://ocient.com/blog/bulk-commercial-data-the-value-is-in-the-overlay/" target="_blank" rel="noopener">Bulk Commercial Data: The value is in the overlay</a></h3>
+    
+    <div class="summary"><ul>
+<li>Ocient highlights the importance of retaining full-detail, record-level data in bulk commercial data acquisitions to enable correlation across sources and time, even for questions not anticipated during initial data purchase.</li>
+<li>The core technical claim is that architectures which discard detail or tier data for cost reasons hinder analytical capabilities, specifically the ability to perform “overlays” – joining data from multiple sources to reveal hidden patterns.</li>
+<li>Key requirements for effective data overlays include shared identifiers, compatible schemas, aligned timestamps, and traceability to source data with versioning for reproducibility, critical for both human and AI-assisted analysis.</li>
+<li>Ocient advocates for keeping authorized data detail within a governed security boundary rather than relying solely on vendor APIs for cross-source queries at volume, emphasizing the importance of internal control and auditability, and previews a follow-up blog post on data foundation requirements and Ocient’s approach (using OcientAIQ).</li>
+</ul></div>
+    
+  </div>
   
   <div class="card">
     <div class="meta">
@@ -586,23 +602,6 @@
 <li>The article claims that existing consumption-priced data systems (like Snowflake and BigQuery) are not optimized for this agent-driven query load, as they were designed for a lower, human-paced query cadence, leading to unexpectedly high bills.</li>
 <li>A parallel challenge arises with outcomes-based measurement, requiring trillion-row joins of panel, purchase, and bid-stream data with low latency—exposing the same underlying infrastructure limitations.</li>
 <li>Beyond cost, the piece emphasizes the need for “auditability at machine speed” to reconstruct agent decision-making in case of errors or unexpected behavior, positioning this as a foundational infrastructure requirement, not an afterthought.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-08-10</span>
-    </div>
-    <h3><a href="https://ocient.com/blog/dtw-ignite-2025-recap-pathways-to-growth-in-the-era-of-ai-agents/" target="_blank" rel="noopener">DTW Ignite 2025 Recap: Pathways to growth in the era of AI agents</a></h3>
-    
-    <div class="summary"><p>DTW Ignite 2025 highlighted the increasing importance of data platforms built for agentic AI, demanding substantial performance and governance capabilities.</p>
-<ul>
-<li>The event showcased production deployments of agentic AI for use cases like fraud detection and network healing, with a focus on the need for data platforms to support them.</li>
-<li>Ocient’s Compute Adjacent Storage Architecture (CASA) was presented as enabling sub-second SLAs on petabyte-scale data by co-locating compute and storage to minimize latency and preserve data lineage.</li>
-<li>Emphasis was placed on the need for massive concurrency (thousands of agent-initiated queries/second), unified real-time and historical data views, and built-in governance for AI agents.</li>
-<li>Testing recommendations include stress-testing concurrency with 10x current query loads, evaluating analytics performance across hot and cold data, and embedding observability to track data lineage for agent actions.</li>
 </ul></div>
     
   </div>
