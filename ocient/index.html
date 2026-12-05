@@ -83,13 +83,31 @@
     </label>
   </div>
   <h1>Ocient News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-04 06:01 AM EST</p>
+  <p class="generated-at">Generated 2026-12-05 06:02 AM EST</p>
   
   <p class="index-hint">Showing the most recent 30 articles — older articles are searchable in the vector database.</p>
   
 
   
   <h2 class="month">December 2026</h2>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-04</span>
+    </div>
+    <h3><a href="https://ocient.com/blog/inside-ocientaiq-in-database-ai-at-100-tb-no-data-movement/" target="_blank" rel="noopener">Inside OcientAIQ™: In-database AI at 100 TB, no data movement</a></h3>
+    
+    <div class="summary"><h2>OcientAIQ™ Achieves 100 TB In-Database AI Performance</h2>
+<p>OcientAIQ™ has demonstrated the ability to run classical and statistical ML/AI pipelines natively in SQL at a 100 TB scale without data movement.</p>
+<ul>
+<li>The research, detailed in a paper published in the Proceedings of the VLDB Endowment, executed eight TPCx-AI use cases at a 100 TB scale factor, evaluating performance across scales from 1 GB to 100 TB.</li>
+<li>Training loops are expressed in standard SQL utilizing native matrix types, eliminating the need for User Defined Functions (UDFs) or external runtimes; model creation uses statements like <code>CREATE MLMODEL churn_model TYPE LOGISTIC REGRESSION</code>.</li>
+<li>The architecture, termed “Compute Adjacent Storage Architecture,” relies on bufferless I/O, hugepage fragment pools, push-based backpressure, a native matrix engine, and an LLVM JIT for tree models for performance.</li>
+<li>At 100 TB, OcientAIQ is now faster than Spark on equal hardware for the full TPCx-AI workload (1.20x faster based on cumulative sweep time). Furthermore, support for deep learning use cases (face recognition &amp; speech transcription) is actively being integrated with models already training in-database.</li>
+</ul></div>
+    
+  </div>
   
   <div class="card">
     <div class="meta">
@@ -586,22 +604,6 @@
 <li>OcientAIQ™ is positioned as a solution for analyzing data at scale and speed, enabling “mission speed” decision-making.</li>
 <li>A key challenge identified is the need to bring compute to the data, rather than moving data to compute, to support AI queries within existing security and compliance controls.</li>
 <li>The company emphasizes the importance of retaining all generated data, as seemingly insignificant data points can become crucial connections later in analysis.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-08-13</span>
-    </div>
-    <h3><a href="https://ocient.com/blog/the-infrastructure-tax-of-agentic-ai-in-adtech/" target="_blank" rel="noopener">The infrastructure tax of agentic AI in AdTech</a></h3>
-    
-    <div class="summary"><ul>
-<li>Ocient highlights a significant "infrastructure tax" incurred when deploying agentic AI systems in AdTech, stemming from the intensive, iterative querying required by agents – replacing a single human query with 30-50 sequential, dependent queries.</li>
-<li>The article claims that existing consumption-priced data systems (like Snowflake and BigQuery) are not optimized for this agent-driven query load, as they were designed for a lower, human-paced query cadence, leading to unexpectedly high bills.</li>
-<li>A parallel challenge arises with outcomes-based measurement, requiring trillion-row joins of panel, purchase, and bid-stream data with low latency—exposing the same underlying infrastructure limitations.</li>
-<li>Beyond cost, the piece emphasizes the need for “auditability at machine speed” to reconstruct agent decision-making in case of errors or unexpected behavior, positioning this as a foundational infrastructure requirement, not an afterthought.</li>
 </ul></div>
     
   </div>
