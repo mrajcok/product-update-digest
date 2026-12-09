@@ -96,7 +96,7 @@
 </head>
 <body>
   <h1>Cribl, Ocient & XSIAM News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-05 06:02 AM EST</p>
+  <p class="generated-at">Generated 2026-12-09 06:00 AM EST</p>
   <div class="top-bar">
     <p class="index-hint">Showing the 3 most recent from each company — see <a href="cribl/">Cribl</a>, <a href="ocient/">Ocient</a>, and <a href="xsiam/">XSIAM</a> for more.</p>
     <label class="theme-toggle" title="Toggle light/dark theme">
@@ -106,6 +106,24 @@
     </label>
   </div>
 
+  
+  <div class="card">
+    <div class="meta">
+      <a href="cribl/" class="badge badge-cribl">Cribl</a>
+      <span>blog</span>
+      <span> · 2026-12-08</span>
+    </div>
+    <h2><a href="https://cribl.io/blog/why-not-how-why-engineers-struggle-to-sell-their-ideas/" target="_blank" rel="noopener">Why, not how: Why engineers struggle to sell their ideas | Cribl</a></h2>
+    
+    <div class="summary"><p>This blog post discusses the importance of framing technical ideas in terms of business value, rather than technical details.</p>
+<ul>
+<li>The article highlights a common struggle engineers face: getting buy-in for their solutions.</li>
+<li>The core argument is that engineers should first address <em>why</em> a solution is valuable to stakeholders (budget owners, risk managers) before presenting <em>how</em> it works.</li>
+<li>The example uses a telemetry pipeline designed to optimize SecOps data ingestion, noting the SIEM team wasn’t interested in the technical implementation but the budget owner was interested in cost savings.</li>
+<li>Cribl is positioned as a platform enabling engineers to achieve business outcomes (cost management, risk reduction) without data loss, letting stakeholders ask about the implementation details later.</li>
+</ul></div>
+    
+  </div>
   
   <div class="card">
     <div class="meta">
@@ -144,18 +162,26 @@
   
   <div class="card">
     <div class="meta">
-      <a href="cribl/" class="badge badge-cribl">Cribl</a>
-      <span>blog</span>
-      <span> · 2026-12-01</span>
+      <a href="ocient/" class="badge badge-ocient">Ocient</a>
+      <span>release notes</span>
+      
     </div>
-    <h2><a href="https://cribl.io/blog/from-aws-telemetry-to-answers-three-cribl-apps-for-aws/" target="_blank" rel="noopener">From AWS telemetry to answers: Three Cribl Apps for AWS | Cribl</a></h2>
+    <h2><a href="https://docs.ocient.com/ocientaiq-unified-data-platform-release-notes.md?release=29.0" target="_blank" rel="noopener">OcientAIQ Unified Data Platform Release Notes — 29.0</a></h2>
     
-    <div class="summary"><p>Cribl released three new Apps for AWS – AWS Change Audit, AWS Lambda Monitoring, and Cloud Inventory – showcased at AWS re:Invent.</p>
+    <div class="summary"><p>OcientAIQ Unified Data Platform release 29.0 introduces significant enhancements to SQL capabilities, data loading, and AI/ML support.</p>
 <ul>
-<li>The Apps leverage Cribl’s patented distillation method to reduce telemetry volume, with testing showing a reduction of over 30,000 CloudTrail events to approximately 600.</li>
-<li>The AWS Change Audit App surfaces changes across AWS accounts and regions, providing before-and-after resource configuration details to identify drift.</li>
-<li>The AWS Lambda Monitoring App identifies potential overprovisioning in Lambda functions by correlating logs and metrics using p95 memory usage, without requiring code changes.</li>
-<li>The Cloud Inventory App combines resource inventory scans with change events and features an AI assistant (“Billy”) for querying and summarizing resource data and CloudTrail activity.</li>
+<li>The SQL Console is now the SQL Workbench, offering projects, multiple tabs, an embedded catalog explorer, query history &amp; improved results grid.</li>
+<li>Ocient can now natively store Open Semantic Interchange (OSI) semantic models in the system catalog for AI and BI tool integration.</li>
+<li>Aggregation tables are introduced, providing efficient support for cube-like tables with pre-aggregation and late-arriving data handling.</li>
+<li>Stored procedures and SQL User-Defined Functions (UDFs) are now supported with <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, and <code>EXPORT</code> statements.</li>
+<li>Query execution now integrates with OpenTelemetry® distributed tracing, emitting spans as children of the caller's span.</li>
+<li>A new Locality-Sensitive Hashing (<code>LSH</code>) index type improves performance for approximate nearest neighbor searches.</li>
+<li>Single Sign-On (SSO) with Microsoft® Entra ID is now supported in locked-down networks via the SQL Node.</li>
+<li>Data pipelines now support multiple <code>INTO</code> clauses, pipeline variables, dynamic range lookups for IP address enrichment, rule-based binning, and maintenance of HyperLogLog (HLL) summaries.</li>
+<li>SQL syntax additions include support for subquery predicates in <code>CASE WHEN</code> conditions, aliases for the <code>STRING_AGG</code> functions, and non-constant <code>DEFAULT</code> expressions.</li>
+<li>Query filters were fixed to correctly handle comparisons of <code>TUPLE</code> types with <code>NULL</code> values.</li>
+<li>New matrix functions <code>L2_DISTANCE</code>, <code>EUCLIDEAN_DISTANCE</code>, and <code>COSINE_DISTANCE</code> are added for vector distance calculations.</li>
+<li>A new <code>INVERTED</code> index type is supported on <code>VARCHAR</code> and <code>VARBINARY</code> columns for more efficient <code>LIKE</code> filtering.</li>
 </ul></div>
     
   </div>
@@ -193,18 +219,6 @@
 <li>Key requirements for effective data overlays include shared identifiers, compatible schemas, aligned timestamps, and traceability to source data with versioning for reproducibility, critical for both human and AI-assisted analysis.</li>
 <li>Ocient advocates for keeping authorized data detail within a governed security boundary rather than relying solely on vendor APIs for cross-source queries at volume, emphasizing the importance of internal control and auditability, and previews a follow-up blog post on data foundation requirements and Ocient’s approach (using OcientAIQ).</li>
 </ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <a href="ocient/" class="badge badge-ocient">Ocient</a>
-      <span>blog</span>
-      <span> · 2026-12-02</span>
-    </div>
-    <h2><a href="https://ocient.com/blog/the-reliability-tax-you-forgot-to-cancel/" target="_blank" rel="noopener">The reliability tax you forgot to cancel</a></h2>
-    
-    <div class="summary"><p>OcientAIQ™ introduces “Zero Copy Reliability,” a new approach to erasure coding designed for read-intensive analytic workloads. Unlike traditional erasure coding which incurs compute overhead on every read to reconstruct data, Ocient’s implementation stores complete records within single storage units and applies erasure coding across groups of segments. This design achieves RAID 6 durability with RAID 0 read performance, resulting in approximately 1.4x storage efficiency compared to triple replication. The core claim is eliminating the “reliability tax” of parity calculations during reads, improving query performance and reducing overall infrastructure costs at petabyte scale. Further details are available in a new technical paper.</p></div>
     
   </div>
   

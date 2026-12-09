@@ -83,13 +83,38 @@
     </label>
   </div>
   <h1>Ocient News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-05 06:02 AM EST</p>
+  <p class="generated-at">Generated 2026-12-09 06:00 AM EST</p>
   
   <p class="index-hint">Showing the most recent 30 articles — older articles are searchable in the vector database.</p>
   
 
   
   <h2 class="month">December 2026</h2>
+  
+  <div class="card">
+    <div class="meta">
+      <span>release notes</span>
+      
+    </div>
+    <h3><a href="https://docs.ocient.com/ocientaiq-unified-data-platform-release-notes.md?release=29.0" target="_blank" rel="noopener">OcientAIQ Unified Data Platform Release Notes — 29.0</a></h3>
+    
+    <div class="summary"><p>OcientAIQ Unified Data Platform release 29.0 introduces significant enhancements to SQL capabilities, data loading, and AI/ML support.</p>
+<ul>
+<li>The SQL Console is now the SQL Workbench, offering projects, multiple tabs, an embedded catalog explorer, query history &amp; improved results grid.</li>
+<li>Ocient can now natively store Open Semantic Interchange (OSI) semantic models in the system catalog for AI and BI tool integration.</li>
+<li>Aggregation tables are introduced, providing efficient support for cube-like tables with pre-aggregation and late-arriving data handling.</li>
+<li>Stored procedures and SQL User-Defined Functions (UDFs) are now supported with <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, and <code>EXPORT</code> statements.</li>
+<li>Query execution now integrates with OpenTelemetry® distributed tracing, emitting spans as children of the caller's span.</li>
+<li>A new Locality-Sensitive Hashing (<code>LSH</code>) index type improves performance for approximate nearest neighbor searches.</li>
+<li>Single Sign-On (SSO) with Microsoft® Entra ID is now supported in locked-down networks via the SQL Node.</li>
+<li>Data pipelines now support multiple <code>INTO</code> clauses, pipeline variables, dynamic range lookups for IP address enrichment, rule-based binning, and maintenance of HyperLogLog (HLL) summaries.</li>
+<li>SQL syntax additions include support for subquery predicates in <code>CASE WHEN</code> conditions, aliases for the <code>STRING_AGG</code> functions, and non-constant <code>DEFAULT</code> expressions.</li>
+<li>Query filters were fixed to correctly handle comparisons of <code>TUPLE</code> types with <code>NULL</code> values.</li>
+<li>New matrix functions <code>L2_DISTANCE</code>, <code>EUCLIDEAN_DISTANCE</code>, and <code>COSINE_DISTANCE</code> are added for vector distance calculations.</li>
+<li>A new <code>INVERTED</code> index type is supported on <code>VARCHAR</code> and <code>VARBINARY</code> columns for more efficient <code>LIKE</code> filtering.</li>
+</ul></div>
+    
+  </div>
   
   <div class="card">
     <div class="meta">
@@ -587,23 +612,6 @@
 <li>Current compliance standards, like PCI DSS v4.0, typically require only 12 months of log retention, with only the recent 3 months readily accessible — insufficient given average breach lifecycles (241 days, according to IBM).</li>
 <li>OcientAIQ Unified Data Platform is positioned as a solution to this problem, enabling full-resolution telemetry retention for years, with interactive query performance at network-telemetry volumes, while scaling ingest, storage, and query workload independently.</li>
 <li>OcientAIQ utilizes multi-column indexing at load time to maintain interactive query speeds even as data scales to petabytes, overcoming the limitations of traditional filtering/sampling approaches and consumption-priced cloud analytics solutions.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-08-17</span>
-    </div>
-    <h3><a href="https://ocient.com/blog/the-question-nobody-could-stop-asking-at-dodiis-2026/" target="_blank" rel="noopener">The question nobody could stop asking at DODIIS 2026</a></h3>
-    
-    <div class="summary"><p>Ocient focuses on enabling fast analysis of large, full-fidelity datasets for national security applications.</p>
-<ul>
-<li>Attendees at DODIIS 2026 repeatedly questioned whether current data infrastructure could support increasingly demanding analytical needs.</li>
-<li>OcientAIQ™ is positioned as a solution for analyzing data at scale and speed, enabling “mission speed” decision-making.</li>
-<li>A key challenge identified is the need to bring compute to the data, rather than moving data to compute, to support AI queries within existing security and compliance controls.</li>
-<li>The company emphasizes the importance of retaining all generated data, as seemingly insignificant data points can become crucial connections later in analysis.</li>
 </ul></div>
     
   </div>
