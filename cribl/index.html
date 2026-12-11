@@ -83,13 +83,47 @@
     </label>
   </div>
   <h1>Cribl News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-09 06:00 AM EST</p>
+  <p class="generated-at">Generated 2026-12-11 06:00 AM EST</p>
   
   <p class="index-hint">Showing the most recent 30 articles — older articles are searchable in the vector database.</p>
   
 
   
   <h2 class="month">December 2026</h2>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-10</span>
+    </div>
+    <h3><a href="https://cribl.io/blog/post-quantum-readiness-where-cribl-stands-and-how-were-preparing-for-whats-next/" target="_blank" rel="noopener">Post-quantum cryptography (PQC) readiness: Where Cribl stands and how we&#39;re preparing for what&#39;s next | Cribl</a></h3>
+    
+    <div class="summary"><p>Cribl is proactively preparing for the transition to post-quantum cryptography (PQC) as recommended by the NSA, CISA, and NIST.</p>
+<ul>
+<li>Cribl maintains a cryptographic inventory across its products and workflows, distinguishing between PQC support within libraries and actual negotiated connections.</li>
+<li>Data at rest in Cribl.Cloud and self-managed deployments (via infrastructure control) is currently protected by AES-256, which is not vulnerable to known quantum attacks.</li>
+<li>Hybrid post-quantum key exchange (X25519MLKEM768) is live and verified on key Cribl.Cloud endpoints (cribl.io, login.cribl.cloud, manage.cribl.cloud), and expansion to other endpoints is in progress.</li>
+<li>Cribl is building crypto-agility into its software signing processes to enable future adoption of post-quantum algorithms and is tracking vendor readiness for platforms like Windows and Apple.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-09</span>
+    </div>
+    <h3><a href="https://cribl.io/blog/nemesiis-and-the-need-for-detection-at-the-speed-of-disclosure/" target="_blank" rel="noopener">NemesIIS and the need for detection at the speed of disclosure | Cribl</a></h3>
+    
+    <div class="summary"><p>Cribl Detect, with its Detection Lab feature, can accelerate detection engineering for vulnerabilities like CVE-2026-142748 (NemesIIS).</p>
+<ul>
+<li>Detection Lab analyzed the vulnerability and produced 8 proposed detection rules covering behaviors like suspicious ASP.NET exploit delivery and IIS worker process code execution.</li>
+<li>It generated 4 correlation scenarios to identify attack chains, such as pre-authentication exploitation followed by IIS code execution.</li>
+<li>The feature also provided 3 recommended investigation and response paths, focusing on validation, scoping, and containment.</li>
+<li>Detections are built using the Open Cybersecurity Schema Framework (OCSF) for cross-tool compatibility.</li>
+</ul></div>
+    
+  </div>
   
   <div class="card">
     <div class="meta">
@@ -555,37 +589,6 @@
 <li>The app allows organizations to retain detailed AMI data within Cribl Lake while selectively routing specific telemetry to SIEM, observability platforms, and other analytics tools based on team/use case needs.</li>
 <li>Cribl Search is enhanced with access to AMI data, including prebuilt parsing, normalization, dashboards, and AI-guided investigation workflows for improved security investigations and operational analysis.</li>
 </ul></div>
-    
-  </div>
-  
-  
-  <h2 class="month">September 2026</h2>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-09-30</span>
-    </div>
-    <h3><a href="https://cribl.io/blog/how-to-implement-full-stack-observability/" target="_blank" rel="noopener">How to Implement Full-Stack Observability | Cribl</a></h3>
-    
-    <div class="summary"><p>Full-stack observability enables comprehensive system understanding by examining telemetry across all layers – applications, infrastructure, and user experience.</p>
-<ul>
-<li>The guide recommends a nine-step process, starting with assessing the current state and defining measurable outcomes (SLOs/SLIs) before instrumenting systems.</li>
-<li>OpenTelemetry (OTel) is presented as a key technology for consistent instrumentation, offering vendor-neutral APIs and the OpenTelemetry Protocol (OTLP) for logs, metrics, and traces.</li>
-<li>A telemetry pipeline is crucial for unifying data – collecting, normalizing, enriching, filtering, and routing it to various destinations – decoupling collection from analysis.</li>
-<li>Cost optimization is emphasized through techniques like data tiering, reduction before storage, and tracking costs by team/service, along with governing access and securing sensitive data.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>press release</span>
-      <span> · 2026-09-30</span>
-    </div>
-    <h3><a href="https://cribl.io/news/cribl-announces-2026-customer-award-winners-leading-the-way-in-telemetry-and-ai/" target="_blank" rel="noopener">Cribl Announces 2026 Customer Award Winners Leading the Way in Telemetry and AI  | Cribl</a></h3>
-    
-    <div class="summary"><p>Cribl announced the inaugural Cribl GOAT (Greatest of All Time) Customer Awards at CriblCon 2026, recognizing organizations for their innovative use of the Cribl platform.  Moody’s won for “Data in Control”, ServiceNow for “Scale Without Limits”, and Prudential Financial (along with the University of Nebraska) for “AI Acceleration”, and Blackwood Associates for “Partner Innovation”. These organizations demonstrate success in leveraging Cribl to manage telemetry data, scale operations, and prepare for AI workflows. Cribl positions its platform as an “AI Platform for Telemetry” providing a control plane for routing, governing, and securing AI-related data traffic.</p></div>
     
   </div>
   

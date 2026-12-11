@@ -96,7 +96,7 @@
 </head>
 <body>
   <h1>Cribl, Ocient & XSIAM News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-09 06:00 AM EST</p>
+  <p class="generated-at">Generated 2026-12-11 06:00 AM EST</p>
   <div class="top-bar">
     <p class="index-hint">Showing the 3 most recent from each company — see <a href="cribl/">Cribl</a>, <a href="ocient/">Ocient</a>, and <a href="xsiam/">XSIAM</a> for more.</p>
     <label class="theme-toggle" title="Toggle light/dark theme">
@@ -106,6 +106,42 @@
     </label>
   </div>
 
+  
+  <div class="card">
+    <div class="meta">
+      <a href="cribl/" class="badge badge-cribl">Cribl</a>
+      <span>blog</span>
+      <span> · 2026-12-10</span>
+    </div>
+    <h2><a href="https://cribl.io/blog/post-quantum-readiness-where-cribl-stands-and-how-were-preparing-for-whats-next/" target="_blank" rel="noopener">Post-quantum cryptography (PQC) readiness: Where Cribl stands and how we&#39;re preparing for what&#39;s next | Cribl</a></h2>
+    
+    <div class="summary"><p>Cribl is proactively preparing for the transition to post-quantum cryptography (PQC) as recommended by the NSA, CISA, and NIST.</p>
+<ul>
+<li>Cribl maintains a cryptographic inventory across its products and workflows, distinguishing between PQC support within libraries and actual negotiated connections.</li>
+<li>Data at rest in Cribl.Cloud and self-managed deployments (via infrastructure control) is currently protected by AES-256, which is not vulnerable to known quantum attacks.</li>
+<li>Hybrid post-quantum key exchange (X25519MLKEM768) is live and verified on key Cribl.Cloud endpoints (cribl.io, login.cribl.cloud, manage.cribl.cloud), and expansion to other endpoints is in progress.</li>
+<li>Cribl is building crypto-agility into its software signing processes to enable future adoption of post-quantum algorithms and is tracking vendor readiness for platforms like Windows and Apple.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <a href="cribl/" class="badge badge-cribl">Cribl</a>
+      <span>blog</span>
+      <span> · 2026-12-09</span>
+    </div>
+    <h2><a href="https://cribl.io/blog/nemesiis-and-the-need-for-detection-at-the-speed-of-disclosure/" target="_blank" rel="noopener">NemesIIS and the need for detection at the speed of disclosure | Cribl</a></h2>
+    
+    <div class="summary"><p>Cribl Detect, with its Detection Lab feature, can accelerate detection engineering for vulnerabilities like CVE-2026-142748 (NemesIIS).</p>
+<ul>
+<li>Detection Lab analyzed the vulnerability and produced 8 proposed detection rules covering behaviors like suspicious ASP.NET exploit delivery and IIS worker process code execution.</li>
+<li>It generated 4 correlation scenarios to identify attack chains, such as pre-authentication exploitation followed by IIS code execution.</li>
+<li>The feature also provided 3 recommended investigation and response paths, focusing on validation, scoping, and containment.</li>
+<li>Detections are built using the Open Cybersecurity Schema Framework (OCSF) for cross-tool compatibility.</li>
+</ul></div>
+    
+  </div>
   
   <div class="card">
     <div class="meta">
@@ -127,35 +163,17 @@
   
   <div class="card">
     <div class="meta">
-      <a href="cribl/" class="badge badge-cribl">Cribl</a>
+      <a href="ocient/" class="badge badge-ocient">Ocient</a>
       <span>blog</span>
-      <span> · 2026-12-04</span>
+      <span> · 2026-12-10</span>
     </div>
-    <h2><a href="https://cribl.io/blog/cribl-exposure-management-why-we-created-red-attack-manager-ram/" target="_blank" rel="noopener">Cribl exposure management — Why we created Red Attack Manager (RAM) | Cribl</a></h2>
+    <h2><a href="https://ocient.com/blog/bulk-commercial-data-what-the-data-foundation-has-to-do/" target="_blank" rel="noopener">Bulk Commercial Data: What the data foundation has to do</a></h2>
     
     <div class="summary"><ul>
-<li>Cribl released the Attack Surface Monitor app, built on the principles of their internal Red Attack Manager (RAM) framework, available through the Cribl App Framework.</li>
-<li>Attack Surface Monitor passively discovers exposed hosts and changes by leveraging certificate transparency, passive DNS, and integrations, without active scanning or exploits.</li>
-<li>The app prioritizes changes in exposure – new/removed hosts, vulnerabilities, and CISA KEV applicability – and can integrate with Cribl Stream and Search for event retention and alerting.</li>
-<li>Security teams can use Attack Surface Monitor to answer questions about their exposed assets (what, what's changed, is it affected by vulnerabilities) with guardrails preventing excessive discovery and ensuring authorized assessment of domains.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <a href="cribl/" class="badge badge-cribl">Cribl</a>
-      <span>blog</span>
-      <span> · 2026-12-03</span>
-    </div>
-    <h2><a href="https://cribl.io/blog/cribl-fireworks-ai-telemetry-decisions-bench-joins-the-specialized-intelligence-index/" target="_blank" rel="noopener">Cribl × Fireworks AI: Telemetry Decisions Bench joins the Specialized Intelligence Index | Cribl</a></h2>
-    
-    <div class="summary"><p>Cribl has partnered with Fireworks AI to add the Telemetry Decisions Bench to the Specialized Intelligence Index (SII).</p>
-<ul>
-<li>The Telemetry Decisions Bench evaluates decision models – as opposed to generative models – on tasks common in IT and security, covering 39 task types across 10 categories with over 4,800 questions.</li>
-<li>Evaluations now include 50 models, with Perplexity's pplx-decider v1.2 (26.1B) leading in accuracy at 94%, and Cribl’s own <code>cribl-decision-2-4B</code> achieving 86.5% accuracy with significantly reduced latency.</li>
-<li>The benchmark assesses not only accuracy, but also confidence calibration, decision latency, and inference cost for API-based models.</li>
-<li>Alongside the existing SecIT Bench (for generative models), these benchmarks aim to provide a more nuanced understanding of AI model performance for IT and security use cases, available through the Fireworks AI Specialized Intelligence Index.</li>
+<li>OcientAIQ introduces a data foundation designed for handling bulk commercial data, focusing on linking records to source identifiers, licenses, and ingest times.</li>
+<li>The platform utilizes Compute Adjacent Storage Architecture®, co-locating processing with NVMe storage and secondary indexes to accelerate queries across retained data, supporting relational, temporal, geospatial, and graph analytics through OCGraph.</li>
+<li>OcientAIQ supports both streaming and batch data loading via configured pipelines with built-in error handling and deduplication, and integrates with Grist Mill Exchange for streamlined data acquisition.</li>
+<li>Licensing is per-CPU, offering predictable costs regardless of query volume, and the platform is available on-premises, in the cloud, or air-gapped, with a focus on data residency and security – assessed as Awardable in the DoD CDAO Tradewinds Solutions Marketplace.</li>
 </ul></div>
     
   </div>
@@ -201,23 +219,6 @@
 <li>Training loops are expressed in standard SQL utilizing native matrix types, eliminating the need for User Defined Functions (UDFs) or external runtimes; model creation uses statements like <code>CREATE MLMODEL churn_model TYPE LOGISTIC REGRESSION</code>.</li>
 <li>The architecture, termed “Compute Adjacent Storage Architecture,” relies on bufferless I/O, hugepage fragment pools, push-based backpressure, a native matrix engine, and an LLVM JIT for tree models for performance.</li>
 <li>At 100 TB, OcientAIQ is now faster than Spark on equal hardware for the full TPCx-AI workload (1.20x faster based on cumulative sweep time). Furthermore, support for deep learning use cases (face recognition &amp; speech transcription) is actively being integrated with models already training in-database.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <a href="ocient/" class="badge badge-ocient">Ocient</a>
-      <span>blog</span>
-      <span> · 2026-12-03</span>
-    </div>
-    <h2><a href="https://ocient.com/blog/bulk-commercial-data-the-value-is-in-the-overlay/" target="_blank" rel="noopener">Bulk Commercial Data: The value is in the overlay</a></h2>
-    
-    <div class="summary"><ul>
-<li>Ocient highlights the importance of retaining full-detail, record-level data in bulk commercial data acquisitions to enable correlation across sources and time, even for questions not anticipated during initial data purchase.</li>
-<li>The core technical claim is that architectures which discard detail or tier data for cost reasons hinder analytical capabilities, specifically the ability to perform “overlays” – joining data from multiple sources to reveal hidden patterns.</li>
-<li>Key requirements for effective data overlays include shared identifiers, compatible schemas, aligned timestamps, and traceability to source data with versioning for reproducibility, critical for both human and AI-assisted analysis.</li>
-<li>Ocient advocates for keeping authorized data detail within a governed security boundary rather than relying solely on vendor APIs for cross-source queries at volume, emphasizing the importance of internal control and auditability, and previews a follow-up blog post on data foundation requirements and Ocient’s approach (using OcientAIQ).</li>
 </ul></div>
     
   </div>

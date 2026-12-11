@@ -83,13 +83,29 @@
     </label>
   </div>
   <h1>Ocient News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-09 06:00 AM EST</p>
+  <p class="generated-at">Generated 2026-12-11 06:00 AM EST</p>
   
   <p class="index-hint">Showing the most recent 30 articles — older articles are searchable in the vector database.</p>
   
 
   
   <h2 class="month">December 2026</h2>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-10</span>
+    </div>
+    <h3><a href="https://ocient.com/blog/bulk-commercial-data-what-the-data-foundation-has-to-do/" target="_blank" rel="noopener">Bulk Commercial Data: What the data foundation has to do</a></h3>
+    
+    <div class="summary"><ul>
+<li>OcientAIQ introduces a data foundation designed for handling bulk commercial data, focusing on linking records to source identifiers, licenses, and ingest times.</li>
+<li>The platform utilizes Compute Adjacent Storage Architecture®, co-locating processing with NVMe storage and secondary indexes to accelerate queries across retained data, supporting relational, temporal, geospatial, and graph analytics through OCGraph.</li>
+<li>OcientAIQ supports both streaming and batch data loading via configured pipelines with built-in error handling and deduplication, and integrates with Grist Mill Exchange for streamlined data acquisition.</li>
+<li>Licensing is per-CPU, offering predictable costs regardless of query volume, and the platform is available on-premises, in the cloud, or air-gapped, with a focus on data residency and security – assessed as Awardable in the DoD CDAO Tradewinds Solutions Marketplace.</li>
+</ul></div>
+    
+  </div>
   
   <div class="card">
     <div class="meta">
@@ -596,22 +612,6 @@
 <li>The platform uses TimeKey® indexing to build multiple indexes across table columns at load time, enabling faster interactive queries by selecting the optimal access path for each query rather than relying on a single clustering key.</li>
 <li>OcientAIQ supports sustained ingest rates of hundreds of millions of events per hour and is designed for use cases requiring full-resolution data and long retention periods (years of history) – examples include space situational awareness, anomaly detection, and real-time ad tech matching.</li>
 <li>Pricing is based on fixed deployment capacity instead of per-query or data-scanned costs, encouraging continuous analysis and accommodating AI agents, and the platform can be deployed on-premises or in a private cloud to address data sovereignty and security concerns.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-08-17</span>
-    </div>
-    <h3><a href="https://ocient.com/blog/retention-math-what-published-data-says-about-dwell-time-log-retention/" target="_blank" rel="noopener">Retention Math: What published data says about dwell time and log retention</a></h3>
-    
-    <div class="summary"><ul>
-<li>The blog post analyzes the widening gap between increasing attacker dwell time (median of 14 days in 2026, according to Mandiant) and decreasing attacker breakout time (29 minutes in 2026, according to CrowdStrike), highlighting that investigations are often hampered by telemetry expiring before it's needed.</li>
-<li>Current compliance standards, like PCI DSS v4.0, typically require only 12 months of log retention, with only the recent 3 months readily accessible — insufficient given average breach lifecycles (241 days, according to IBM).</li>
-<li>OcientAIQ Unified Data Platform is positioned as a solution to this problem, enabling full-resolution telemetry retention for years, with interactive query performance at network-telemetry volumes, while scaling ingest, storage, and query workload independently.</li>
-<li>OcientAIQ utilizes multi-column indexing at load time to maintain interactive query speeds even as data scales to petabytes, overcoming the limitations of traditional filtering/sampling approaches and consumption-priced cloud analytics solutions.</li>
 </ul></div>
     
   </div>
