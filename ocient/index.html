@@ -83,13 +83,73 @@
     </label>
   </div>
   <h1>Ocient News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-12 06:01 AM EST</p>
+  <p class="generated-at">Generated 2026-12-16 06:01 AM EST</p>
   
   <p class="index-hint">Showing the most recent 30 articles — older articles are searchable in the vector database.</p>
   
 
   
   <h2 class="month">December 2026</h2>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-15</span>
+    </div>
+    <h3><a href="https://ocient.com/blog/your-kpis-are-green-so-why-are-your-subscribers-still-suffering/" target="_blank" rel="noopener">Your KPIs are green. So why are your subscribers still suffering?</a></h3>
+    
+    <div class="summary"><ul>
+<li>Ocient introduces a new capability to analyze network performance at the <em>per-subscriber</em> level, moving beyond traditional cell-level KPI averages.</li>
+<li>The core technical claim is the ability to ingest and analyze <em>every</em> network trace record continuously, enabling a complete view of subscriber experience without sampling or aggregation.</li>
+<li>This is achieved via the <em>OcientAIQ™ Unified Data Platform</em>, designed for high-velocity data ingestion (millions of records per second), full-record retention, and SQL-based querying – priced per core without metered access.</li>
+<li>A new association method rolls up data into one record per subscriber, per cell, every five minutes, eliminating the need for complex session stitching and allowing AI agents to analyze the comprehensive dataset.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-15</span>
+    </div>
+    <h3><a href="https://ocient.com/blog/from-data-overload-to-decision-advantage-mission-scale-analytics-in-the-indo-pacific/" target="_blank" rel="noopener">From Data Overload to Decision Advantage: Mission-scale analytics in the Indo-Pacific</a></h3>
+    
+    <div class="summary"><p>OcientAIQ™ is positioned as a unified data platform designed for “mission-scale analytics” – handling continuous, compute-intensive workloads with trillions of records.</p>
+<ul>
+<li>OcientAIQ™ aims to reduce latency by bringing compute directly to the data, eliminating data movement across disparate systems like data lakes and warehouses.</li>
+<li>The platform supports a broad range of analytical workloads, including SQL/OLAP, geospatial analysis, graph queries, vector databases, machine learning, and ingestion/transformation pipelines.</li>
+<li>It emphasizes governed analytics, enabling agencies to ingest, retain, correlate, and compute across full-fidelity mission data with speed and security.</li>
+<li>OcientAIQ™ offers deployment flexibility across on-premises, cloud, and hybrid environments, catering to diverse security requirements and coalition interoperability needs.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-15</span>
+    </div>
+    <h3><a href="https://ocient.com/blog/bulk-commercial-data-the-value-is-in-the-overlay/" target="_blank" rel="noopener">Bulk Commercial Data: The value is in the overlay</a></h3>
+    
+    <div class="summary"><ul>
+<li>Ocient highlights the importance of retaining full-detail, record-level data in bulk commercial data acquisitions to enable correlation across sources and time, emphasizing that value lies in unexpected connections discovered through data overlays.</li>
+<li>The core technical claim is that architectures which discard detail or tier data for cost reasons hinder analytical potential, as critical evidence for future, unforeseen questions may be lost; Ocient advocates for preserving data to support a wider range of queries.</li>
+<li>Key requirements for effective data overlay include shared identifiers, compatible schemas, and aligned timestamps to facilitate successful joins, as well as traceability to source identifiers, license references, and ingest times for reproducibility of findings.</li>
+<li>Ocient positions its platform as ideal for the “overlay” use case due to its ability to retain versioned copies of data within a program’s boundary, allowing for high-volume, cross-source analysis without reliance on vendor APIs and preserving control over access, audit logs, and minimization rules.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-15</span>
+    </div>
+    <h3><a href="https://ocient.com/blog/the-reliability-tax-you-forgot-to-cancel/" target="_blank" rel="noopener">The reliability tax you forgot to cancel</a></h3>
+    
+    <div class="summary"><p>OcientAIQ introduces “Zero Copy Reliability,” a new approach to erasure coding designed for read-intensive analytical workloads. Unlike traditional erasure coding implementations that incur a compute tax on every read, Ocient’s method avoids reconstructing data during queries when the system is healthy, achieving RAID 0 read speeds with RAID 6 durability. This is accomplished by erasure-coding data <em>across</em> segments (entire records) rather than <em>within</em> individual records, reducing storage costs to 1.4x raw data versus 3x for triple replication. The design prioritizes efficiency and resilience, allowing more storage for usable data and maintaining query performance even during node failures. More details are available in their new technical paper.</p></div>
+    
+  </div>
   
   <div class="card">
     <div class="meta">
@@ -147,33 +207,6 @@
 <li>The architecture, termed “Compute Adjacent Storage Architecture,” relies on bufferless I/O, hugepage fragment pools, push-based backpressure, a native matrix engine, and an LLVM JIT for tree models for performance.</li>
 <li>At 100 TB, OcientAIQ is now faster than Spark on equal hardware for the full TPCx-AI workload (1.20x faster based on cumulative sweep time). Furthermore, support for deep learning use cases (face recognition &amp; speech transcription) is actively being integrated with models already training in-database.</li>
 </ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-12-03</span>
-    </div>
-    <h3><a href="https://ocient.com/blog/bulk-commercial-data-the-value-is-in-the-overlay/" target="_blank" rel="noopener">Bulk Commercial Data: The value is in the overlay</a></h3>
-    
-    <div class="summary"><ul>
-<li>Ocient highlights the importance of retaining full-detail, record-level data in bulk commercial data acquisitions to enable correlation across sources and time, even for questions not anticipated during initial data purchase.</li>
-<li>The core technical claim is that architectures which discard detail or tier data for cost reasons hinder analytical capabilities, specifically the ability to perform “overlays” – joining data from multiple sources to reveal hidden patterns.</li>
-<li>Key requirements for effective data overlays include shared identifiers, compatible schemas, aligned timestamps, and traceability to source data with versioning for reproducibility, critical for both human and AI-assisted analysis.</li>
-<li>Ocient advocates for keeping authorized data detail within a governed security boundary rather than relying solely on vendor APIs for cross-source queries at volume, emphasizing the importance of internal control and auditability, and previews a follow-up blog post on data foundation requirements and Ocient’s approach (using OcientAIQ).</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-12-02</span>
-    </div>
-    <h3><a href="https://ocient.com/blog/the-reliability-tax-you-forgot-to-cancel/" target="_blank" rel="noopener">The reliability tax you forgot to cancel</a></h3>
-    
-    <div class="summary"><p>OcientAIQ™ introduces “Zero Copy Reliability,” a new approach to erasure coding designed for read-intensive analytic workloads. Unlike traditional erasure coding which incurs compute overhead on every read to reconstruct data, Ocient’s implementation stores complete records within single storage units and applies erasure coding across groups of segments. This design achieves RAID 6 durability with RAID 0 read performance, resulting in approximately 1.4x storage efficiency compared to triple replication. The core claim is eliminating the “reliability tax” of parity calculations during reads, improving query performance and reducing overall infrastructure costs at petabyte scale. Further details are available in a new technical paper.</p></div>
     
   </div>
   
@@ -575,43 +608,6 @@
 <li>Six models are presented, categorized by whether the matching values are literals within the query or sourced from a second table, and whether the query returns only keys, keys plus matched attributes, or rows containing all values.</li>
 <li>Key variables driving the models include N (number of rows), A (array element count), L (number of values to match), M (number of matching rows), and F (number of foundation nodes). Formulas are provided to estimate query time (T) based on these variables.</li>
 <li>The models demonstrate that matching against values read from a table (versus literals) incurs a parsing cost, but can be more efficient for large value sets, and that selectivity impacts performance more significantly when payload is returned versus just keys.</li>
-</ul></div>
-    
-  </div>
-  
-  
-  <h2 class="month">August 2026</h2>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-08-31</span>
-    </div>
-    <h3><a href="https://ocient.com/blog/detecting-low-and-slow-beaconing-with-sql-over-multi-year-flow-history/" target="_blank" rel="noopener">Detecting low-and-slow beaconing with SQL over multi-year flow history</a></h3>
-    
-    <div class="summary"><p>Ocient enables detection of low-and-slow command-and-control beaconing by leveraging long-term flow data analysis with SQL.</p>
-<ul>
-<li>The detection method focuses on identifying consistent source/destination pairings, low byte counts, and regular intervals in network flow data over extended periods, even when traffic appears benign due to use of legitimate cloud services.</li>
-<li>The core query groups flow records by source/destination IP, calculates the average and standard deviation of time gaps between connections, and flags pairs with regular intervals (gap_stddev &lt; 0.1</li>
-<li>avg_gap) and a sufficient number of contacts (contacts &gt;= 20).</li>
-<li>Performance relies on full-resolution (unsampled) flow capture combined with TimeKey® indexing, which builds multiple indexes across table columns at load time, enabling fast interactive queries over multi-year data sets.</li>
-<li>OcientAIQ™’s architecture is designed for independent scaling of ingest, storage, and query concurrency, allowing efficient analysis of petabyte-to-exabyte scale data without performance bottlenecks or excessive costs.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-08-24</span>
-    </div>
-    <h3><a href="https://ocient.com/blog/what-petabyte-scale-actually-unlocks/" target="_blank" rel="noopener">What petabyte scale actually unlocks</a></h3>
-    
-    <div class="summary"><ul>
-<li>OcientAIQ™ Unified Data Platform is designed to solve the traditional trade-off between data retention, cost, and query performance by scaling ingest rate, storage depth, and query concurrency independently.</li>
-<li>The platform uses TimeKey® indexing to build multiple indexes across table columns at load time, enabling faster interactive queries by selecting the optimal access path for each query rather than relying on a single clustering key.</li>
-<li>OcientAIQ supports sustained ingest rates of hundreds of millions of events per hour and is designed for use cases requiring full-resolution data and long retention periods (years of history) – examples include space situational awareness, anomaly detection, and real-time ad tech matching.</li>
-<li>Pricing is based on fixed deployment capacity instead of per-query or data-scanned costs, encouraging continuous analysis and accommodating AI agents, and the platform can be deployed on-premises or in a private cloud to address data sovereignty and security concerns.</li>
 </ul></div>
     
   </div>
