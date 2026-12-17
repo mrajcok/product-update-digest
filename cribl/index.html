@@ -83,13 +83,62 @@
     </label>
   </div>
   <h1>Cribl News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-16 06:01 AM EST</p>
+  <p class="generated-at">Generated 2026-12-17 06:01 AM EST</p>
   
   <p class="index-hint">Showing the most recent 30 articles — older articles are searchable in the vector database.</p>
   
 
   
   <h2 class="month">December 2026</h2>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-16</span>
+    </div>
+    <h3><a href="https://cribl.io/blog/share-the-right-telemetry-with-dataset-views-in-cribl-search/" target="_blank" rel="noopener">Share the right telemetry with Dataset Views in Cribl Search | Cribl</a></h3>
+    
+    <div class="summary"><p>Cribl Search now includes Dataset Views, enabling teams to access specific telemetry subsets without duplicating the underlying data.</p>
+<ul>
+<li>Dataset Views are saved queries acting as reusable windows into existing datasets.</li>
+<li>Views allow filtering data based on criteria (e.g., <code>source_ip starts with 172.16.</code>) and saving those filters for consistent access.</li>
+<li>Permissions for Dataset Views are managed independently from the base dataset, controlling access without broad exposure.</li>
+<li>The feature is available in Cribl Search as of December 2026 and simplifies data sharing and access control for different teams.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-16</span>
+    </div>
+    <h3><a href="https://cribl.io/blog/telemetry-decision-benchmark-2-0-advancing-ai-decision-making-research-for-it-and-security/" target="_blank" rel="noopener">Telemetry Decision Benchmark 2.0: Advancing AI decision-making research for IT and security | Cribl</a></h3>
+    
+    <div class="summary"><ul>
+<li><strong>Telemetry Decision Benchmark 2.0</strong> is a public benchmark and leaderboard evaluating AI decision models on 6,000 realistic IT, security, and telemetry tasks.</li>
+<li><strong>Tasks are generated from real telemetry data</strong> and focus on decision-making scenarios like alert triage, detection, and AI agent telemetry, utilizing choice, boolean, and ordered-scale (score) answer formats.</li>
+<li><strong>Evaluation metrics include accuracy, negative log-likelihood (NLL), and expected calibration error (ECE)</strong>, providing insight into a model’s trustworthiness and confidence levels, not just raw accuracy.</li>
+<li><strong>Results show accuracy and calibration are distinct:</strong> smaller, domain-tuned models (like cribl-decision-2 4B reaching 66.2% accuracy) can achieve performance approaching larger models, highlighting the benefits of specialized AI for telemetry data.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-16</span>
+    </div>
+    <h3><a href="https://cribl.io/blog/introducing-agentic-development-environment/" target="_blank" rel="noopener">Introducing ADE: Turn ideas into apps and agents, right inside Cribl | Cribl</a></h3>
+    
+    <div class="summary"><ul>
+<li>Cribl’s Agentic Development Environment (ADE) – available in version 4.21.2 – enables building apps, agents, and workflows directly within Cribl using natural language.</li>
+<li>ADE includes three approval gates (plan, access, and deploy) and utilizes the Agentic Runtime Environment (ARE) with MicroVMs to provide a zero-trust runtime for agents, isolating them from credentials and network access.</li>
+<li>ADE can build apps, apps with embedded agents, or standalone agents, generating files like <code>agent.md</code>, <code>agent.yml</code>, and <code>policies.yml</code> for standalone agents to define instructions, configuration, and permissions.</li>
+<li>The initial release has limitations including no Git integration, a fixed model, no terminal mode, and approval requirements for all POST requests; it is currently available to admins for experimentation.</li>
+</ul></div>
+    
+  </div>
   
   <div class="card">
     <div class="meta">
@@ -538,56 +587,6 @@
 <li>Users can choose to add OCSF mapped fields alongside original fields or replace the original fields, allowing flexibility in data presentation.</li>
 <li>Mappings are associated with datatypes to ensure appropriate field relationships are applied during event matching.</li>
 <li>Custom datatypes can be created or built-in types cloned to enable users to extend and tailor schema mappings beyond the initial OCSF v1.8 implementation.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-10-13</span>
-    </div>
-    <h3><a href="https://cribl.io/blog/why-ai-gateways-and-telemetry-belong-on-the-same-platform/" target="_blank" rel="noopener">Why AI gateways and telemetry belong on the same platform | Cribl</a></h3>
-    
-    <div class="summary"><p>Cribl introduced Cribl StreamAI, a secure enterprise AI gateway integrated into the existing Cribl platform, to manage and monitor AI traffic alongside other enterprise data.</p>
-<ul>
-<li>Cribl StreamAI routes requests across models, enforces security and spending controls, and generates telemetry data compatible with existing Cribl platform tools.</li>
-<li>The gateway utilizes Cribl.Cloud's architecture, providing dedicated AWS accounts per organization for isolation and security, aligning with AWS best practices.</li>
-<li>Cribl StreamAI records model calls and routing as normalized telemetry, enabling investigation of cost spikes, auditing, and behavioral analysis, and integrates with tools like SIEMs via OCSF, UDM, or ECS.</li>
-<li>The platform allows for the application of redaction and filtering policies to sensitive content, ensuring data privacy alongside comprehensive AI activity monitoring and workflow automation through Cribl Apps.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-10-09</span>
-    </div>
-    <h3><a href="https://cribl.io/blog/cribl-decision-1-0-a-foundation-for-telemetry-decision-models/" target="_blank" rel="noopener">Cribl-decision-1.0: A foundation for telemetry decision models | Cribl</a></h3>
-    
-    <div class="summary"><p>Cribl released cribl-decision-1.0, a 4 billion parameter, open-weight general-purpose classification model for telemetry data.</p>
-<ul>
-<li>It’s designed for tasks like routing, enrichment, and triage by providing probability scores for a predefined set of options, rather than generating free-form text.</li>
-<li>The model is a LoRA fine-tune of Qwen3.5-4B-Base, trained on 1.5 million records across various decision tasks including text classification and intent routing.</li>
-<li>It achieves 77.3% overall accuracy on a 26-task benchmark and outperforms other open source models tested, tracking closely with TypeSafe's Jev.</li>
-<li>Cribl plans to release smaller, faster versions (800 million parameters), a dedicated benchmark for IT/security telemetry, and a domain-tuned version of the model in the future.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-10-01</span>
-    </div>
-    <h3><a href="https://cribl.io/blog/introducing-the-gigamon-network-observability-app-network-derived-metadata-built-on-cribls-ai-platform-for-telemetry/" target="_blank" rel="noopener">Introducing the Gigamon Network Observability App: Network-derived metadata built on Cribl’s AI Platform for Telemetry | Cribl</a></h3>
-    
-    <div class="summary"><ul>
-<li>The Gigamon Network Observability App for Cribl combines Gigamon’s network-derived telemetry (Application Metadata Intelligence - AMI) with Cribl’s AI Platform for Telemetry, enabling richer application-aware network visibility.</li>
-<li>AMI uses deep packet inspection (Layers 4-7) to extract metadata like DNS activity, TLS sessions, and HTTP transactions, offering insight into devices often difficult to instrument (IoT, OT).</li>
-<li>The app allows organizations to retain detailed AMI data within Cribl Lake while selectively routing specific telemetry to SIEM, observability platforms, and other analytics tools based on team/use case needs.</li>
-<li>Cribl Search is enhanced with access to AMI data, including prebuilt parsing, normalization, dashboards, and AI-guided investigation workflows for improved security investigations and operational analysis.</li>
 </ul></div>
     
   </div>

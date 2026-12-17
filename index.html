@@ -96,7 +96,7 @@
 </head>
 <body>
   <h1>Cribl, Ocient & XSIAM News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-16 06:01 AM EST</p>
+  <p class="generated-at">Generated 2026-12-17 06:01 AM EST</p>
   <div class="top-bar">
     <p class="index-hint">Showing the 3 most recent from each company — see <a href="cribl/">Cribl</a>, <a href="ocient/">Ocient</a>, and <a href="xsiam/">XSIAM</a> for more.</p>
     <label class="theme-toggle" title="Toggle light/dark theme">
@@ -111,16 +111,16 @@
     <div class="meta">
       <a href="cribl/" class="badge badge-cribl">Cribl</a>
       <span>blog</span>
-      <span> · 2026-12-10</span>
+      <span> · 2026-12-16</span>
     </div>
-    <h2><a href="https://cribl.io/blog/post-quantum-readiness-where-cribl-stands-and-how-were-preparing-for-whats-next/" target="_blank" rel="noopener">Post-quantum cryptography (PQC) readiness: Where Cribl stands and how we&#39;re preparing for what&#39;s next | Cribl</a></h2>
+    <h2><a href="https://cribl.io/blog/share-the-right-telemetry-with-dataset-views-in-cribl-search/" target="_blank" rel="noopener">Share the right telemetry with Dataset Views in Cribl Search | Cribl</a></h2>
     
-    <div class="summary"><p>Cribl is proactively preparing for the transition to post-quantum cryptography (PQC) as recommended by the NSA, CISA, and NIST.</p>
+    <div class="summary"><p>Cribl Search now includes Dataset Views, enabling teams to access specific telemetry subsets without duplicating the underlying data.</p>
 <ul>
-<li>Cribl maintains a cryptographic inventory across its products and workflows, distinguishing between PQC support within libraries and actual negotiated connections.</li>
-<li>Data at rest in Cribl.Cloud and self-managed deployments (via infrastructure control) is currently protected by AES-256, which is not vulnerable to known quantum attacks.</li>
-<li>Hybrid post-quantum key exchange (X25519MLKEM768) is live and verified on key Cribl.Cloud endpoints (cribl.io, login.cribl.cloud, manage.cribl.cloud), and expansion to other endpoints is in progress.</li>
-<li>Cribl is building crypto-agility into its software signing processes to enable future adoption of post-quantum algorithms and is tracking vendor readiness for platforms like Windows and Apple.</li>
+<li>Dataset Views are saved queries acting as reusable windows into existing datasets.</li>
+<li>Views allow filtering data based on criteria (e.g., <code>source_ip starts with 172.16.</code>) and saving those filters for consistent access.</li>
+<li>Permissions for Dataset Views are managed independently from the base dataset, controlling access without broad exposure.</li>
+<li>The feature is available in Cribl Search as of December 2026 and simplifies data sharing and access control for different teams.</li>
 </ul></div>
     
   </div>
@@ -129,16 +129,15 @@
     <div class="meta">
       <a href="cribl/" class="badge badge-cribl">Cribl</a>
       <span>blog</span>
-      <span> · 2026-12-09</span>
+      <span> · 2026-12-16</span>
     </div>
-    <h2><a href="https://cribl.io/blog/nemesiis-and-the-need-for-detection-at-the-speed-of-disclosure/" target="_blank" rel="noopener">NemesIIS and the need for detection at the speed of disclosure | Cribl</a></h2>
+    <h2><a href="https://cribl.io/blog/telemetry-decision-benchmark-2-0-advancing-ai-decision-making-research-for-it-and-security/" target="_blank" rel="noopener">Telemetry Decision Benchmark 2.0: Advancing AI decision-making research for IT and security | Cribl</a></h2>
     
-    <div class="summary"><p>Cribl Detect, with its Detection Lab feature, can accelerate detection engineering for vulnerabilities like CVE-2026-142748 (NemesIIS).</p>
-<ul>
-<li>Detection Lab analyzed the vulnerability and produced 8 proposed detection rules covering behaviors like suspicious ASP.NET exploit delivery and IIS worker process code execution.</li>
-<li>It generated 4 correlation scenarios to identify attack chains, such as pre-authentication exploitation followed by IIS code execution.</li>
-<li>The feature also provided 3 recommended investigation and response paths, focusing on validation, scoping, and containment.</li>
-<li>Detections are built using the Open Cybersecurity Schema Framework (OCSF) for cross-tool compatibility.</li>
+    <div class="summary"><ul>
+<li><strong>Telemetry Decision Benchmark 2.0</strong> is a public benchmark and leaderboard evaluating AI decision models on 6,000 realistic IT, security, and telemetry tasks.</li>
+<li><strong>Tasks are generated from real telemetry data</strong> and focus on decision-making scenarios like alert triage, detection, and AI agent telemetry, utilizing choice, boolean, and ordered-scale (score) answer formats.</li>
+<li><strong>Evaluation metrics include accuracy, negative log-likelihood (NLL), and expected calibration error (ECE)</strong>, providing insight into a model’s trustworthiness and confidence levels, not just raw accuracy.</li>
+<li><strong>Results show accuracy and calibration are distinct:</strong> smaller, domain-tuned models (like cribl-decision-2 4B reaching 66.2% accuracy) can achieve performance approaching larger models, highlighting the benefits of specialized AI for telemetry data.</li>
 </ul></div>
     
   </div>
@@ -147,16 +146,15 @@
     <div class="meta">
       <a href="cribl/" class="badge badge-cribl">Cribl</a>
       <span>blog</span>
-      <span> · 2026-12-08</span>
+      <span> · 2026-12-16</span>
     </div>
-    <h2><a href="https://cribl.io/blog/why-not-how-why-engineers-struggle-to-sell-their-ideas/" target="_blank" rel="noopener">Why, not how: Why engineers struggle to sell their ideas | Cribl</a></h2>
+    <h2><a href="https://cribl.io/blog/introducing-agentic-development-environment/" target="_blank" rel="noopener">Introducing ADE: Turn ideas into apps and agents, right inside Cribl | Cribl</a></h2>
     
-    <div class="summary"><p>This blog post discusses the importance of framing technical ideas in terms of business value, rather than technical details.</p>
-<ul>
-<li>The article highlights a common struggle engineers face: getting buy-in for their solutions.</li>
-<li>The core argument is that engineers should first address <em>why</em> a solution is valuable to stakeholders (budget owners, risk managers) before presenting <em>how</em> it works.</li>
-<li>The example uses a telemetry pipeline designed to optimize SecOps data ingestion, noting the SIEM team wasn’t interested in the technical implementation but the budget owner was interested in cost savings.</li>
-<li>Cribl is positioned as a platform enabling engineers to achieve business outcomes (cost management, risk reduction) without data loss, letting stakeholders ask about the implementation details later.</li>
+    <div class="summary"><ul>
+<li>Cribl’s Agentic Development Environment (ADE) – available in version 4.21.2 – enables building apps, agents, and workflows directly within Cribl using natural language.</li>
+<li>ADE includes three approval gates (plan, access, and deploy) and utilizes the Agentic Runtime Environment (ARE) with MicroVMs to provide a zero-trust runtime for agents, isolating them from credentials and network access.</li>
+<li>ADE can build apps, apps with embedded agents, or standalone agents, generating files like <code>agent.md</code>, <code>agent.yml</code>, and <code>policies.yml</code> for standalone agents to define instructions, configuration, and permissions.</li>
+<li>The initial release has limitations including no Git integration, a fixed model, no terminal mode, and approval requirements for all POST requests; it is currently available to admins for experimentation.</li>
 </ul></div>
     
   </div>
