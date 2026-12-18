@@ -83,7 +83,7 @@
     </label>
   </div>
   <h1>Cribl News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-17 06:01 AM EST</p>
+  <p class="generated-at">Generated 2026-12-18 06:02 AM EST</p>
   
   <p class="index-hint">Showing the most recent 30 articles — older articles are searchable in the vector database.</p>
   
@@ -94,16 +94,33 @@
   <div class="card">
     <div class="meta">
       <span>blog</span>
+      <span> · 2026-12-17</span>
+    </div>
+    <h3><a href="https://cribl.io/blog/artex-detection-rules/" target="_blank" rel="noopener">State of the ARTEX: No, you don’t need “ARTEX Detection Rules” | Cribl</a></h3>
+    
+    <div class="summary"><p>Cribl analyzed how well existing detection rules cover 59 documented ARTEX attack behaviors, concluding that organizations likely have more coverage than they realize.</p>
+<ul>
+<li>The analysis found existing public rules (Sigma, Elastic, Splunk, Sentinel) matched the logic of approximately two-thirds of observed ARTEX behaviors.</li>
+<li>ARTEX utilizes common penetration testing tools and techniques – it doesn’t introduce new ones – meaning existing rules for those techniques are often sufficient.</li>
+<li>The most effective approach isn’t creating “ARTEX detection rules” but ensuring existing rules are deployed, configured correctly, and have access to relevant telemetry with low latency.</li>
+<li>A durable detection opportunity lies in correlating discovery, privilege change, and secret access by the same identity within a short timeframe, using a Sigma correlation rule as an example.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
       <span> · 2026-12-16</span>
     </div>
     <h3><a href="https://cribl.io/blog/share-the-right-telemetry-with-dataset-views-in-cribl-search/" target="_blank" rel="noopener">Share the right telemetry with Dataset Views in Cribl Search | Cribl</a></h3>
     
-    <div class="summary"><p>Cribl Search now includes Dataset Views, enabling teams to access specific telemetry subsets without duplicating the underlying data.</p>
+    <div class="summary"><p>Cribl Search’s Dataset Views allow teams to access specific subsets of data without needing permissions to the underlying full dataset.</p>
 <ul>
-<li>Dataset Views are saved queries acting as reusable windows into existing datasets.</li>
-<li>Views allow filtering data based on criteria (e.g., <code>source_ip starts with 172.16.</code>) and saving those filters for consistent access.</li>
-<li>Permissions for Dataset Views are managed independently from the base dataset, controlling access without broad exposure.</li>
-<li>The feature is available in Cribl Search as of December 2026 and simplifies data sharing and access control for different teams.</li>
+<li>Dataset Views are saved queries that function like datasets, enabling reusable filtering of data.</li>
+<li>Views can be created by querying a source dataset (e.g., <code>pan_firewall</code>) and saving the query with specific filters (e.g. <code>source_ip starts with 172.16.</code>).</li>
+<li>Access can be shared with teams or individuals <em>to the view</em> without granting access to the original data source.</li>
+<li>This functionality streamlines investigations by providing focused starting points and reduces duplicated effort in filtering data.</li>
 </ul></div>
     
   </div>
@@ -115,11 +132,12 @@
     </div>
     <h3><a href="https://cribl.io/blog/telemetry-decision-benchmark-2-0-advancing-ai-decision-making-research-for-it-and-security/" target="_blank" rel="noopener">Telemetry Decision Benchmark 2.0: Advancing AI decision-making research for IT and security | Cribl</a></h3>
     
-    <div class="summary"><ul>
-<li><strong>Telemetry Decision Benchmark 2.0</strong> is a public benchmark and leaderboard evaluating AI decision models on 6,000 realistic IT, security, and telemetry tasks.</li>
-<li><strong>Tasks are generated from real telemetry data</strong> and focus on decision-making scenarios like alert triage, detection, and AI agent telemetry, utilizing choice, boolean, and ordered-scale (score) answer formats.</li>
-<li><strong>Evaluation metrics include accuracy, negative log-likelihood (NLL), and expected calibration error (ECE)</strong>, providing insight into a model’s trustworthiness and confidence levels, not just raw accuracy.</li>
-<li><strong>Results show accuracy and calibration are distinct:</strong> smaller, domain-tuned models (like cribl-decision-2 4B reaching 66.2% accuracy) can achieve performance approaching larger models, highlighting the benefits of specialized AI for telemetry data.</li>
+    <div class="summary"><p>Telemetry Decision Benchmark 2.0 introduces a public benchmark and leaderboard for evaluating AI decision models on IT and security telemetry tasks.</p>
+<ul>
+<li>The benchmark contains roughly 6,000 tasks across eleven categories, covering the telemetry lifecycle from data onboarding to event actioning, using choice, boolean, and score-based answer formats.</li>
+<li>Tasks are built from real-world telemetry data and are kept separate from model training data to assess performance on unseen scenarios.</li>
+<li>Evaluation metrics include accuracy, expected calibration error (ECE) – measuring confidence accuracy – and negative log-likelihood (NLL) to provide a comprehensive view of model performance.</li>
+<li>The results of 54 models evaluated demonstrate that accuracy and calibration are distinct, domain-focused training improves performance, and compact 4B models can achieve near-performance of larger models.</li>
 </ul></div>
     
   </div>
@@ -131,11 +149,12 @@
     </div>
     <h3><a href="https://cribl.io/blog/introducing-agentic-development-environment/" target="_blank" rel="noopener">Introducing ADE: Turn ideas into apps and agents, right inside Cribl | Cribl</a></h3>
     
-    <div class="summary"><ul>
-<li>Cribl’s Agentic Development Environment (ADE) – available in version 4.21.2 – enables building apps, agents, and workflows directly within Cribl using natural language.</li>
-<li>ADE includes three approval gates (plan, access, and deploy) and utilizes the Agentic Runtime Environment (ARE) with MicroVMs to provide a zero-trust runtime for agents, isolating them from credentials and network access.</li>
-<li>ADE can build apps, apps with embedded agents, or standalone agents, generating files like <code>agent.md</code>, <code>agent.yml</code>, and <code>policies.yml</code> for standalone agents to define instructions, configuration, and permissions.</li>
-<li>The initial release has limitations including no Git integration, a fixed model, no terminal mode, and approval requirements for all POST requests; it is currently available to admins for experimentation.</li>
+    <div class="summary"><p>Cribl’s new Agentic Development Environment (ADE) allows users to build apps, agents, and workflows directly within Cribl using natural language.</p>
+<ul>
+<li>ADE, available in Cribl 4.21.2, enables the creation of apps, apps with embedded agents, or standalone agents through natural language descriptions.</li>
+<li>A zero-trust runtime (ARE - Agentic Runtime Environment) with built-in guardrails requires approval for plans, write access (POST, PUT, PATCH, DELETE), and deployment, enhancing security.</li>
+<li>ADE supports building apps with embedded agents, generating <code>agent.md</code>, <code>agent.yml</code>, and <code>policies.yml</code> files for standalone agents, with version control (draft, test, deployed).</li>
+<li>The environment includes features like Live Preview, linting, and the ability to inspect generated source code, but currently lacks Git integration, a model picker, or scheduled agent execution.</li>
 </ul></div>
     
   </div>
@@ -570,23 +589,6 @@
 <li>Key recommendations include discovering and classifying sensitive data, minimizing and redacting it <em>before</em> it reaches AI systems, enforcing Data Loss Prevention (DLP) policies across all AI workflows (training data, prompts, RAG repositories, outputs), and continuously monitoring for leakage.</li>
 <li>Cribl Stream, combined with Cribl Guard, is presented as a solution for discovering sensitive data, understanding its flow, and taking action—masking, redacting, filtering—within the data pipeline <em>before</em> it reaches AI destinations.</li>
 <li>Integration with third-party DLP tools like Nightfall and the Claude Compliance API, alongside features like Cribl StreamAI (an enterprise AI gateway) are highlighted to extend existing security processes to AI environments and improve visibility into AI activity.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-10-21</span>
-    </div>
-    <h3><a href="https://cribl.io/blog/cribl-search-adds-ocsf-mapping-for-more-consistent-searches/" target="_blank" rel="noopener">Cribl Search adds OCSF mapping for more consistent searches | Cribl</a></h3>
-    
-    <div class="summary"><p>Cribl Search now supports mapping fields to the Open Cybersecurity Schema Framework (OCSF) v1.8 for more consistent searching across disparate security data sources.</p>
-<ul>
-<li>The feature, implemented via dataset rules (GDI Step 3) in Cribl Search’s Lakehouse Engine, standardizes field names based on OCSF definitions.</li>
-<li>Users can choose to add OCSF mapped fields alongside original fields or replace the original fields, allowing flexibility in data presentation.</li>
-<li>Mappings are associated with datatypes to ensure appropriate field relationships are applied during event matching.</li>
-<li>Custom datatypes can be created or built-in types cloned to enable users to extend and tailor schema mappings beyond the initial OCSF v1.8 implementation.</li>
 </ul></div>
     
   </div>
