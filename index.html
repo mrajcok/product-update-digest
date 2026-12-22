@@ -96,7 +96,7 @@
 </head>
 <body>
   <h1>Cribl, Ocient & XSIAM News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-18 06:02 AM EST</p>
+  <p class="generated-at">Generated 2026-12-22 06:03 AM EST</p>
   <div class="top-bar">
     <p class="index-hint">Showing the 3 most recent from each company — see <a href="cribl/">Cribl</a>, <a href="ocient/">Ocient</a>, and <a href="xsiam/">XSIAM</a> for more.</p>
     <label class="theme-toggle" title="Toggle light/dark theme">
@@ -111,16 +111,16 @@
     <div class="meta">
       <a href="cribl/" class="badge badge-cribl">Cribl</a>
       <span>blog</span>
-      <span> · 2026-12-17</span>
+      <span> · 2026-12-21</span>
     </div>
-    <h2><a href="https://cribl.io/blog/artex-detection-rules/" target="_blank" rel="noopener">State of the ARTEX: No, you don’t need “ARTEX Detection Rules” | Cribl</a></h2>
+    <h2><a href="https://cribl.io/blog/build-it-right-keep-it-right-schema-ready-pipelines-in-cribl-stream/" target="_blank" rel="noopener">Build it right, keep it right: Schema-ready pipelines in Cribl Stream | Cribl</a></h2>
     
-    <div class="summary"><p>Cribl analyzed how well existing detection rules cover 59 documented ARTEX attack behaviors, concluding that organizations likely have more coverage than they realize.</p>
+    <div class="summary"><p>Cribl Stream introduces schema-ready pipelines to improve data reliability and reduce troubleshooting.</p>
 <ul>
-<li>The analysis found existing public rules (Sigma, Elastic, Splunk, Sentinel) matched the logic of approximately two-thirds of observed ARTEX behaviors.</li>
-<li>ARTEX utilizes common penetration testing tools and techniques – it doesn’t introduce new ones – meaning existing rules for those techniques are often sufficient.</li>
-<li>The most effective approach isn’t creating “ARTEX detection rules” but ensuring existing rules are deployed, configured correctly, and have access to relevant telemetry with low latency.</li>
-<li>A durable detection opportunity lies in correlating discovery, privilege change, and secret access by the same identity within a short timeframe, using a Sigma correlation rule as an example.</li>
+<li>Pipeline Builder simplifies mapping raw data to standardized schemas like OCSF 1.10, ECS, and UDM, recommending target schemas and providing a working transformation to refine.</li>
+<li>Pipeline Builder aims to reduce manual field mapping and increase consistency across data sources.</li>
+<li>Schema Monitor (currently in Preview as of Nov 2026) validates data against defined schemas at the destination, flagging discrepancies or “drift” caused by source changes.</li>
+<li>Schema Monitor supports user-defined schemas and integrates with existing Parquet schema KOs, focusing on field-level checks, and is enabled per destination.</li>
 </ul></div>
     
   </div>
@@ -129,16 +129,16 @@
     <div class="meta">
       <a href="cribl/" class="badge badge-cribl">Cribl</a>
       <span>blog</span>
-      <span> · 2026-12-16</span>
+      <span> · 2026-12-18</span>
     </div>
-    <h2><a href="https://cribl.io/blog/share-the-right-telemetry-with-dataset-views-in-cribl-search/" target="_blank" rel="noopener">Share the right telemetry with Dataset Views in Cribl Search | Cribl</a></h2>
+    <h2><a href="https://cribl.io/blog/designing-a-safe-reusable-in-browser-agent-runtime-for-observability-apps/" target="_blank" rel="noopener">Designing a safe, reusable in-browser agent runtime for observability apps | Cribl</a></h2>
     
-    <div class="summary"><p>Cribl Search’s Dataset Views allow teams to access specific subsets of data without needing permissions to the underlying full dataset.</p>
+    <div class="summary"><p>Designing a safe, reusable in-browser agent runtime for observability apps. Cribl developed a shared in-browser agent harness to power AI-assisted investigations across multiple observability apps (AI Observability, RUM, Uptime, and Infrastructure Monitoring) rather than each app maintaining its own agent stack.</p>
 <ul>
-<li>Dataset Views are saved queries that function like datasets, enabling reusable filtering of data.</li>
-<li>Views can be created by querying a source dataset (e.g., <code>pan_firewall</code>) and saving the query with specific filters (e.g. <code>source_ip starts with 172.16.</code>).</li>
-<li>Access can be shared with teams or individuals <em>to the view</em> without granting access to the original data source.</li>
-<li>This functionality streamlines investigations by providing focused starting points and reduces duplicated effort in filtering data.</li>
+<li>The architecture employs a three-layer stack: an agent harness for runtime primitives, a shared coordination layer for UI and session management, and app-specific adapters for domain logic.</li>
+<li>A two-phase tool execution model separates query preparation from execution, enforcing uniform governance (approvals, budgets) across different query languages like KQL and PromQL without directly parsing queries.</li>
+<li>The system utilizes single-use, time-limited approval receipts to secure execution, preventing unauthorized or modified queries, and enforces deterministic evidence validation to prevent data manipulation by the LLM.</li>
+<li>Session persistence is achieved through a sandboxed app framework with a server-side key-value store, ensuring data isolation and durability via immutable revisions and separate tracking of sessions versus individual runs.</li>
 </ul></div>
     
   </div>
@@ -147,16 +147,34 @@
     <div class="meta">
       <a href="cribl/" class="badge badge-cribl">Cribl</a>
       <span>blog</span>
-      <span> · 2026-12-16</span>
+      <span> · 2026-12-18</span>
     </div>
-    <h2><a href="https://cribl.io/blog/telemetry-decision-benchmark-2-0-advancing-ai-decision-making-research-for-it-and-security/" target="_blank" rel="noopener">Telemetry Decision Benchmark 2.0: Advancing AI decision-making research for IT and security | Cribl</a></h2>
+    <h2><a href="https://cribl.io/blog/secit-bench-2-0-advancing-ai-evaluation-for-real-world-it-and-security-workflows/" target="_blank" rel="noopener">SecIT Bench 2.0: Advancing AI evaluation for real-world IT and security workflows | Cribl</a></h2>
     
-    <div class="summary"><p>Telemetry Decision Benchmark 2.0 introduces a public benchmark and leaderboard for evaluating AI decision models on IT and security telemetry tasks.</p>
+    <div class="summary"><p>SecIT Bench 2.0 advances AI evaluation using production-grade telemetry and real-world incident response data.</p>
 <ul>
-<li>The benchmark contains roughly 6,000 tasks across eleven categories, covering the telemetry lifecycle from data onboarding to event actioning, using choice, boolean, and score-based answer formats.</li>
-<li>Tasks are built from real-world telemetry data and are kept separate from model training data to assess performance on unseen scenarios.</li>
-<li>Evaluation metrics include accuracy, expected calibration error (ECE) – measuring confidence accuracy – and negative log-likelihood (NLL) to provide a comprehensive view of model performance.</li>
-<li>The results of 54 models evaluated demonstrate that accuracy and calibration are distinct, domain-focused training improves performance, and compact 4B models can achieve near-performance of larger models.</li>
+<li>The benchmark now uses data from nine sources including CrowdStrike, Okta, and GCP logs, spanning 24-120 hours and up to 100 GB per scenario.</li>
+<li>Evaluation is performed across 30 scenarios in six categories (Intrusion, Identity &amp; Access, Data Exposure, etc.), with models assessed on both accuracy and severity triage (P0-P4).</li>
+<li>Testing includes 15 models and 26 configurations, evaluating both proprietary (Gemini, GPT, Claude) and open-weight models at varying reasoning efforts.</li>
+<li>Findings indicate proprietary frontier models (Google Gemini 4 Neon) currently outperform open-weight models by roughly 25 percentage points, especially in complex security tasks, and reasoning effort significantly impacts performance.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <a href="ocient/" class="badge badge-ocient">Ocient</a>
+      <span>blog</span>
+      <span> · 2026-12-21</span>
+    </div>
+    <h2><a href="https://ocient.com/blog/inside-ocientaiq-an-index-of-indexes/" target="_blank" rel="noopener">Inside OcientAIQ: An index of indexes</a></h2>
+    
+    <div class="summary"><p>OcientAIQ version 29 introduces a comprehensive indexing system with two primary types: clustering keys (defined during table creation for data ordering) and secondary indexes (created after table creation for specific predicates).</p>
+<ul>
+<li>Clustering keys, defined with <code>CLUSTERING INDEX</code>, order rows within segments, optimizing queries filtering on that column, particularly with moderate cardinality (hundreds to thousands of distinct values).</li>
+<li>Secondary indexes, created with <code>CREATE INDEX</code>, offer various types including INVERTED (default for fixed-length columns, supports =, IN, ranges), HASH (for VARCHAR equality), INVERTED REVERSED (for suffix searches on VARCHAR), NGRAM (for substring searches in text), and ZONE_MAP (for skipping segments).</li>
+<li>Indexing arrays and tuples is supported for all types except LSH.  Choosing the right index type depends heavily on the predicate being used (equality, ranges, LIKE, geospatial).</li>
+<li>Index usage can be verified through catalog and index usage statistics, allowing users to confirm if and how indexes are being utilized to accelerate query performance.</li>
 </ul></div>
     
   </div>
@@ -191,24 +209,6 @@
 <li>The core technical claim is the ability to ingest and analyze <em>every</em> network trace record continuously, enabling a complete view of subscriber experience without sampling or aggregation.</li>
 <li>This is achieved via the <em>OcientAIQ™ Unified Data Platform</em>, designed for high-velocity data ingestion (millions of records per second), full-record retention, and SQL-based querying – priced per core without metered access.</li>
 <li>A new association method rolls up data into one record per subscriber, per cell, every five minutes, eliminating the need for complex session stitching and allowing AI agents to analyze the comprehensive dataset.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <a href="ocient/" class="badge badge-ocient">Ocient</a>
-      <span>blog</span>
-      <span> · 2026-12-15</span>
-    </div>
-    <h2><a href="https://ocient.com/blog/from-data-overload-to-decision-advantage-mission-scale-analytics-in-the-indo-pacific/" target="_blank" rel="noopener">From Data Overload to Decision Advantage: Mission-scale analytics in the Indo-Pacific</a></h2>
-    
-    <div class="summary"><p>OcientAIQ™ is positioned as a unified data platform designed for “mission-scale analytics” – handling continuous, compute-intensive workloads with trillions of records.</p>
-<ul>
-<li>OcientAIQ™ aims to reduce latency by bringing compute directly to the data, eliminating data movement across disparate systems like data lakes and warehouses.</li>
-<li>The platform supports a broad range of analytical workloads, including SQL/OLAP, geospatial analysis, graph queries, vector databases, machine learning, and ingestion/transformation pipelines.</li>
-<li>It emphasizes governed analytics, enabling agencies to ingest, retain, correlate, and compute across full-fidelity mission data with speed and security.</li>
-<li>OcientAIQ™ offers deployment flexibility across on-premises, cloud, and hybrid environments, catering to diverse security requirements and coalition interoperability needs.</li>
 </ul></div>
     
   </div>

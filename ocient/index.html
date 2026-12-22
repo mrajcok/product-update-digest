@@ -83,13 +83,30 @@
     </label>
   </div>
   <h1>Ocient News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-18 06:02 AM EST</p>
+  <p class="generated-at">Generated 2026-12-22 06:03 AM EST</p>
   
   <p class="index-hint">Showing the most recent 30 articles — older articles are searchable in the vector database.</p>
   
 
   
   <h2 class="month">December 2026</h2>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-21</span>
+    </div>
+    <h3><a href="https://ocient.com/blog/inside-ocientaiq-an-index-of-indexes/" target="_blank" rel="noopener">Inside OcientAIQ: An index of indexes</a></h3>
+    
+    <div class="summary"><p>OcientAIQ version 29 introduces a comprehensive indexing system with two primary types: clustering keys (defined during table creation for data ordering) and secondary indexes (created after table creation for specific predicates).</p>
+<ul>
+<li>Clustering keys, defined with <code>CLUSTERING INDEX</code>, order rows within segments, optimizing queries filtering on that column, particularly with moderate cardinality (hundreds to thousands of distinct values).</li>
+<li>Secondary indexes, created with <code>CREATE INDEX</code>, offer various types including INVERTED (default for fixed-length columns, supports =, IN, ranges), HASH (for VARCHAR equality), INVERTED REVERSED (for suffix searches on VARCHAR), NGRAM (for substring searches in text), and ZONE_MAP (for skipping segments).</li>
+<li>Indexing arrays and tuples is supported for all types except LSH.  Choosing the right index type depends heavily on the predicate being used (equality, ranges, LIKE, geospatial).</li>
+<li>Index usage can be verified through catalog and index usage statistics, allowing users to confirm if and how indexes are being utilized to accelerate query performance.</li>
+</ul></div>
+    
+  </div>
   
   <div class="card">
     <div class="meta">
@@ -590,23 +607,6 @@
 <li>Continuous correlation of credential exposure against historical identity and authentication data is needed, as point-in-time checks are insufficient.</li>
 <li>Detecting misconfiguration drift requires retaining configuration state history to establish a baseline of “normal” behavior.</li>
 <li>Effective attack surface management necessitates retaining and querying long-term historical scan data to identify trends, rather than relying on infrequent snapshots; the OcientAIQ Unified Data Platform is positioned as a solution for these challenges.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-09-02</span>
-    </div>
-    <h3><a href="https://ocient.com/blog/what-conecta-latam-2026-told-us-about-building-networks-that-run-themselves/" target="_blank" rel="noopener">What Conecta LATAM 2026 told us about building networks that run themselves</a></h3>
-    
-    <div class="summary"><p>Ocient detailed the requirements for building "AI-native" networks, emphasizing the need for a robust data foundation.</p>
-<ul>
-<li>“AI-native” networks require being autonomous, predictive, self-optimizing, sovereign, and accountable.</li>
-<li>OcientAIQ™ aims to support these networks by enabling full data retention across all domains and layers, supporting multi-year historical reach, and single-query cross-domain joining.</li>
-<li>The company claims OcientAIQ™ reduces the total cost of ownership by roughly 80% at petabyte scale and accelerates queries – a tower-dump query decreased from 41 minutes to 16 seconds.</li>
-<li>The discussion highlighted regulatory retention requirements in Latin American countries (Brazil, Colombia, Peru, Mexico, Chile, and Argentina) and the increasing need for long-term data retention for cybersecurity threat detection.</li>
 </ul></div>
     
   </div>

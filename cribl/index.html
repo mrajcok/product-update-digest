@@ -83,13 +83,64 @@
     </label>
   </div>
   <h1>Cribl News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-18 06:02 AM EST</p>
+  <p class="generated-at">Generated 2026-12-22 06:03 AM EST</p>
   
   <p class="index-hint">Showing the most recent 30 articles — older articles are searchable in the vector database.</p>
   
 
   
   <h2 class="month">December 2026</h2>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-21</span>
+    </div>
+    <h3><a href="https://cribl.io/blog/build-it-right-keep-it-right-schema-ready-pipelines-in-cribl-stream/" target="_blank" rel="noopener">Build it right, keep it right: Schema-ready pipelines in Cribl Stream | Cribl</a></h3>
+    
+    <div class="summary"><p>Cribl Stream introduces schema-ready pipelines to improve data reliability and reduce troubleshooting.</p>
+<ul>
+<li>Pipeline Builder simplifies mapping raw data to standardized schemas like OCSF 1.10, ECS, and UDM, recommending target schemas and providing a working transformation to refine.</li>
+<li>Pipeline Builder aims to reduce manual field mapping and increase consistency across data sources.</li>
+<li>Schema Monitor (currently in Preview as of Nov 2026) validates data against defined schemas at the destination, flagging discrepancies or “drift” caused by source changes.</li>
+<li>Schema Monitor supports user-defined schemas and integrates with existing Parquet schema KOs, focusing on field-level checks, and is enabled per destination.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-18</span>
+    </div>
+    <h3><a href="https://cribl.io/blog/designing-a-safe-reusable-in-browser-agent-runtime-for-observability-apps/" target="_blank" rel="noopener">Designing a safe, reusable in-browser agent runtime for observability apps | Cribl</a></h3>
+    
+    <div class="summary"><p>Designing a safe, reusable in-browser agent runtime for observability apps. Cribl developed a shared in-browser agent harness to power AI-assisted investigations across multiple observability apps (AI Observability, RUM, Uptime, and Infrastructure Monitoring) rather than each app maintaining its own agent stack.</p>
+<ul>
+<li>The architecture employs a three-layer stack: an agent harness for runtime primitives, a shared coordination layer for UI and session management, and app-specific adapters for domain logic.</li>
+<li>A two-phase tool execution model separates query preparation from execution, enforcing uniform governance (approvals, budgets) across different query languages like KQL and PromQL without directly parsing queries.</li>
+<li>The system utilizes single-use, time-limited approval receipts to secure execution, preventing unauthorized or modified queries, and enforces deterministic evidence validation to prevent data manipulation by the LLM.</li>
+<li>Session persistence is achieved through a sandboxed app framework with a server-side key-value store, ensuring data isolation and durability via immutable revisions and separate tracking of sessions versus individual runs.</li>
+</ul></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-18</span>
+    </div>
+    <h3><a href="https://cribl.io/blog/secit-bench-2-0-advancing-ai-evaluation-for-real-world-it-and-security-workflows/" target="_blank" rel="noopener">SecIT Bench 2.0: Advancing AI evaluation for real-world IT and security workflows | Cribl</a></h3>
+    
+    <div class="summary"><p>SecIT Bench 2.0 advances AI evaluation using production-grade telemetry and real-world incident response data.</p>
+<ul>
+<li>The benchmark now uses data from nine sources including CrowdStrike, Okta, and GCP logs, spanning 24-120 hours and up to 100 GB per scenario.</li>
+<li>Evaluation is performed across 30 scenarios in six categories (Intrusion, Identity &amp; Access, Data Exposure, etc.), with models assessed on both accuracy and severity triage (P0-P4).</li>
+<li>Testing includes 15 models and 26 configurations, evaluating both proprietary (Gemini, GPT, Claude) and open-weight models at varying reasoning efforts.</li>
+<li>Findings indicate proprietary frontier models (Google Gemini 4 Neon) currently outperform open-weight models by roughly 25 percentage points, especially in complex security tasks, and reasoning effort significantly impacts performance.</li>
+</ul></div>
+    
+  </div>
   
   <div class="card">
     <div class="meta">
@@ -539,56 +590,6 @@
 <li>The Specialized Intelligence Index ranks models across multiple domain-specific benchmarks, offering a more comprehensive view than generalist leaderboards or single-capability benchmarks.</li>
 <li>This integration aims to help teams choose AI models based on performance <em>and</em> cost across a range of real-world IT and security tasks.</li>
 <li>Cribl plans to contribute more IT, security, and telemetry benchmarks to the index as they are developed.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-10-24</span>
-    </div>
-    <h3><a href="https://cribl.io/blog/from-cve-to-correlation-in-a-few-minutes-hunting-php2shell-with-cribl-detect/" target="_blank" rel="noopener">From CVE to Correlation in a Few Minutes: Hunting PHP2Shell with Cribl Detect | Cribl</a></h3>
-    
-    <div class="summary"><p>Cribl Detect rapidly responded to the PHP2Shell vulnerabilities (CVE-2026-109618 &amp; CVE-2026-109619) by leveraging Detection Lab to create detection packs.</p>
-<ul>
-<li>Detection Lab used Cribl AI and CVE metadata to build ATT&amp;CK-aligned detections for both CVEs.</li>
-<li>The resulting packs include eight draft detection rules per CVE, mapped to ATT&amp;CK techniques and covering 16 data sources.</li>
-<li>Four correlation searches were created to chain the rules together into higher-confidence attack stories, focusing on PHP workers spawning shells.</li>
-<li>Recommendations for next steps (validation, scoping, containment) and KQL pivot examples are provided to aid investigation.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-10-22</span>
-    </div>
-    <h3><a href="https://cribl.io/blog/your-azure-storage-your-network-outpost-and-private-endpoint-support-for-cribl-lake/" target="_blank" rel="noopener">Your Azure Storage, your network: Outpost and Private Endpoint support for Cribl Lake | Cribl</a></h3>
-    
-    <div class="summary"><p>Cribl v4.20 introduces Outpost and Private Endpoint support for Azure Storage Locations, enhancing security and control over data access.</p>
-<ul>
-<li>Cribl Outpost moves Azure management operations (container creation, lifecycle policies, validation) into the customer’s Azure network via a lightweight relay.</li>
-<li>Azure Private Endpoint allows Cribl Search to read data over a private connection, avoiding the public internet and requiring customer approval via a pending connection request.</li>
-<li>Both features are opt-in per storage location and do not require migration of existing configurations.</li>
-<li>These capabilities maintain existing identity and credential management practices, leveraging the same service principal and short-lived tokens as Azure BYOS.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-10-21</span>
-    </div>
-    <h3><a href="https://cribl.io/blog/best-practices-for-preventing-sensitive-data-leakage-in-ai-training/" target="_blank" rel="noopener">Best Practices for Preventing Sensitive Data Leakage in AI Training | Cribl</a></h3>
-    
-    <div class="summary"><ul>
-<li>This blog post details best practices for preventing sensitive data leakage throughout the AI lifecycle, emphasizing a layered approach across data, infrastructure, and governance.</li>
-<li>Key recommendations include discovering and classifying sensitive data, minimizing and redacting it <em>before</em> it reaches AI systems, enforcing Data Loss Prevention (DLP) policies across all AI workflows (training data, prompts, RAG repositories, outputs), and continuously monitoring for leakage.</li>
-<li>Cribl Stream, combined with Cribl Guard, is presented as a solution for discovering sensitive data, understanding its flow, and taking action—masking, redacting, filtering—within the data pipeline <em>before</em> it reaches AI destinations.</li>
-<li>Integration with third-party DLP tools like Nightfall and the Claude Compliance API, alongside features like Cribl StreamAI (an enterprise AI gateway) are highlighted to extend existing security processes to AI environments and improve visibility into AI activity.</li>
 </ul></div>
     
   </div>
