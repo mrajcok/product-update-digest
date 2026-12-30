@@ -14,7 +14,7 @@ build/
 .venv/
 
 # Logs
-logs/*.log
+logs/*.log*
 
 # Runtime data (database, dry-run output)
 data/
