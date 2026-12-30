@@ -8,8 +8,8 @@ A daily cron job that scrapes news and blog posts from Cribl, Ocient, and Palo A
 
 1. **Scrapes** Cribl, Ocient, and Palo Alto Networks (XSIAM only) for new or changed content
 2. **Deduplicates** using SQLite — skips unchanged content via URL tracking and SHA-256 content hashing
-3. **Summarizes** each new item using a configurable LLM (default: `google/gemma-3-27b-it` via OpenRouter)
-4. **Stores** summaries and two types of embeddings in sqlite-vec: whole-document vectors for semantic search, and overlapping chunks for RAG (default: `qwen/qwen3-embedding-8b` via OpenRouter)
+3. **Summarizes** each new item using a configurable LLM (default: `google/gemma-4-26b-a4b-it` via OpenRouter)
+4. **Stores** summaries and two types of embeddings in sqlite-vec: whole-document vectors for semantic search, and overlapping chunks for RAG (default: `google/gemini-embedding-2` via OpenRouter)
 5. **Publishes** a static HTML digest to GitHub Pages
 
 ## Requirements
@@ -41,11 +41,11 @@ All configuration is via environment variables (`.env` file locally, system env 
 | Variable | Description |
 |---|---|
 | `OPENROUTER_API_KEY` | OpenRouter API key |
-| `OPENROUTER_SUMMARIZATION_MODEL` | LLM for summaries (default: `google/gemma-3-27b-it`) |
+| `OPENROUTER_SUMMARIZATION_MODEL` | LLM for summaries (default: `google/gemma-4-26b-a4b-it`) |
 | `OPENROUTER_STAGE_SUMMARIZATION_MODEL` | LLM for `--stage summarize` (defaults to `OPENROUTER_SUMMARIZATION_MODEL`) |
 | `OPENROUTER_RAG_MODEL` | LLM for RAG Q&A in `tools/rag.py` (defaults to `OPENROUTER_SUMMARIZATION_MODEL`) |
-| `OPENROUTER_EMBEDDING_MODEL` | Embedding model (default: `qwen/qwen3-embedding-8b`) |
-| `EMBEDDING_DIMENSIONS` | Vector dimensions matching the embedding model (default: `4096`) |
+| `OPENROUTER_EMBEDDING_MODEL` | Embedding model (default: `google/gemini-embedding-2`) |
+| `EMBEDDING_DIMENSIONS` | Vector dimensions matching the embedding model (default: `3072`) |
 | `MAX_SOURCE_TEXT_CHARS` | Chars of raw text fed to the whole-doc embedding model (default: `15000`) |
 | `SUMMARIZER_CONTENT_CHARS` | Chars of raw text sent to the summarization LLM (default: `15000`) |
 | `SEARCH_SCORE_THRESHOLD` | Minimum cosine similarity (0–1) to return a search or RAG result (default: `0.10`) |
@@ -108,11 +108,12 @@ As of 2026-05-30, evaluated by Claude Sonnet 4.6.
 
 | Model | Price | Dimensions | Notes |
 |---|---|---|---|
-| `qwen/qwen3-embedding-8b` | $0.01/M | 4096 | **#1 MTEB multilingual leaderboard; default** |
+| `google/gemini-embedding-2` | $0.20/M | 3072 | **Default; served by Google Vertex** |
+| `qwen/qwen3-embedding-8b` | $0.01/M | 4096 | Former default; no longer served by Nebius without BYOK |
 | `openai/text-embedding-3-small` | $0.02/M | 1536 | Well-tested; former default |
 | `openai/text-embedding-3-large` | $0.13/M | 3072 | OpenAI's best; diminishing returns here |
 
-**Expected cost with `qwen/qwen3-embedding-8b`:** embedding a corpus of 300 articles (~450K tokens total) costs less than $0.01. Ongoing daily cost rounds to zero.
+**Expected cost with `google/gemini-embedding-2`:** re-embedding a corpus of ~300 articles plus their RAG chunks (~1.5M tokens total) costs about $0.30. Ongoing daily cost is a fraction of a cent.
 
 > **Note:** switching embedding models requires re-embedding your entire vector store since vector dimensions must be consistent. Drop the `vec_items` and `vec_embeddings` tables and re-run the full pipeline.
 
@@ -257,8 +258,8 @@ mcp_servers:
     args: [/home/mark/digest-data/digest_mcp.py]
     env:
       DIGEST_DB_PATH: /home/mark/digest-data/product_updates.db
-      OPENROUTER_EMBEDDING_MODEL: qwen/qwen3-embedding-8b
-      EMBEDDING_DIMENSIONS: "4096"
+      OPENROUTER_EMBEDDING_MODEL: google/gemini-embedding-2
+      EMBEDDING_DIMENSIONS: "3072"
       SEARCH_SCORE_THRESHOLD: "0.10"
 ```
 

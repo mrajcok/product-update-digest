@@ -11,12 +11,12 @@ class Settings(BaseSettings):
     )
 
     openrouter_api_key: str = "dummy"
-    openrouter_summarization_model: str = "google/gemma-3-27b-it"
+    openrouter_summarization_model: str = "google/gemma-4-26b-a4b-it"
     openrouter_stage_summarization_model: str = ""  # falls back to openrouter_summarization_model
     openrouter_rag_model: str = ""                  # falls back to openrouter_summarization_model
-    openrouter_embedding_model: str = "qwen/qwen3-embedding-8b"
-    # qwen3-embedding-8b produces 4096-dim vectors; update this if you switch models
-    embedding_dimensions: int = 4096
+    openrouter_embedding_model: str = "google/gemini-embedding-2"
+    # gemini-embedding-2 produces 3072-dim vectors; update this if you switch models
+    embedding_dimensions: int = 3072
 
     # Ollama local server (overrides OpenRouter for summarization when set)
     ollama_base_url: str = ""

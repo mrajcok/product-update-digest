@@ -22,11 +22,17 @@ logger = logging.getLogger(__name__)
 # the embedding input needs to pass the filter.
 _EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 _CREDIT_CARD_RE = re.compile(r"\b(?:\d[ -]?){13,19}\b")
+# North American phone numbers, e.g. press-release media contacts such as
+# "+1 312 205 6452", "(312) 205-6452", "833-780-5900".
+_PHONE_RE = re.compile(
+    r"(?<![\w.])(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)[\s.-]?|\d{3}[\s.-])\d{3}[\s.-]\d{4}(?![\w.]*\d)"
+)
 
 
 def _sanitize_for_embedding(text: str) -> str:
     text = _EMAIL_RE.sub("[email]", text)
     text = _CREDIT_CARD_RE.sub("[redacted]", text)
+    text = _PHONE_RE.sub("[phone]", text)
     return text
 
 
@@ -165,28 +171,34 @@ class VecClient:
         raise AssertionError("unreachable: tenacity reraise=True always raises on exhaustion")
 
     def _embed_batch(self, texts: list[str], *, title: str = "", progress: str = "") -> list[list[float]]:
-        """Embed multiple texts in one API call; results are returned in input order."""
+        """Embed multiple texts; results are returned in input order.
+
+        Sends one request per text: on OpenRouter, google/gemini-embedding-2
+        requests with a list input route only to Google AI Studio, while
+        single-input requests can also be served by Google Vertex.
+        """
         t0 = time.monotonic()
-        for attempt in Retrying(
-            stop=stop_after_attempt(settings.max_api_retries),
-            wait=wait_exponential(multiplier=1, min=2, max=30),
-            before_sleep=before_sleep_log(logger, logging.WARNING),
-            reraise=True,
-        ):
-            with attempt:
-                resp = self._openai.embeddings.create(
-                    input=[_sanitize_for_embedding(t) for t in texts],
-                    model=settings.openrouter_embedding_model,
-                )
-                embeddings = [d.embedding for d in sorted(resp.data, key=lambda d: d.index)]
-                ctx = _fmt_ctx(progress, title)
-                logger.info(
-                    "embed_batch done in %.1fs%s — %d texts, output %d dims, model %s",
-                    time.monotonic() - t0, ctx, len(texts), len(embeddings[0]) if embeddings else 0,
-                    settings.openrouter_embedding_model,
-                )
-                return embeddings
-        raise AssertionError("unreachable: tenacity reraise=True always raises on exhaustion")
+        embeddings = []
+        for t in texts:
+            for attempt in Retrying(
+                stop=stop_after_attempt(settings.max_api_retries),
+                wait=wait_exponential(multiplier=1, min=2, max=30),
+                before_sleep=before_sleep_log(logger, logging.WARNING),
+                reraise=True,
+            ):
+                with attempt:
+                    resp = self._openai.embeddings.create(
+                        input=_sanitize_for_embedding(t),
+                        model=settings.openrouter_embedding_model,
+                    )
+            embeddings.append(resp.data[0].embedding)
+        ctx = _fmt_ctx(progress, title)
+        logger.info(
+            "embed_batch done in %.1fs%s — %d texts, output %d dims, model %s",
+            time.monotonic() - t0, ctx, len(texts), len(embeddings[0]) if embeddings else 0,
+            settings.openrouter_embedding_model,
+        )
+        return embeddings
 
     # ------------------------------------------------------------------
     # Whole-document upsert (for semantic search)

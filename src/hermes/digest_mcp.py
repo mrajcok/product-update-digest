@@ -27,8 +27,8 @@ logger = logging.getLogger("digest-mcp")
 
 DB_PATH = os.environ.get("DIGEST_DB_PATH", "/opt/digest/product_updates.db")
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
-EMBEDDING_MODEL = os.environ.get("OPENROUTER_EMBEDDING_MODEL", "qwen/qwen3-embedding-8b")
-EMBEDDING_DIMS = int(os.environ.get("EMBEDDING_DIMENSIONS", "4096"))
+EMBEDDING_MODEL = os.environ.get("OPENROUTER_EMBEDDING_MODEL", "google/gemini-embedding-2")
+EMBEDDING_DIMS = int(os.environ.get("EMBEDDING_DIMENSIONS", "3072"))
 SCORE_THRESHOLD = float(os.environ.get("SEARCH_SCORE_THRESHOLD", "0.10"))
 # Total embedding attempts before giving up; exponential backoff between tries.
 EMBED_MAX_RETRIES = int(os.environ.get("EMBED_MAX_RETRIES", "5"))
