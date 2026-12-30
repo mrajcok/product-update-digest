@@ -83,13 +83,52 @@
     </label>
   </div>
   <h1>Ocient News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-22 06:03 AM EST</p>
+  <p class="generated-at">Generated 2026-12-30 02:24 PM EST</p>
   
   <p class="index-hint">Showing the most recent 30 articles — older articles are searchable in the vector database.</p>
   
 
   
   <h2 class="month">December 2026</h2>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-28</span>
+    </div>
+    <h3><a href="https://ocient.com/blog/the-performance-gap-no-one-is-talking-about-but-everyone-feels-at-the-2025-gartner-data-analytics-summit/" target="_blank" rel="noopener">The performance gap no one is talking about—but everyone feels at the 2025 Gartner Data &amp; Analytics Summit</a></h3>
+    
+    <div class="summary"><p>Ocient highlights the industry shift toward operationalizing AI and "data as a product" through the use of Compute Adjacent Architecture™. This architectural approach is designed to address the performance gaps inherent in legacy monoliths and decentralized frameworks like data mesh by reducing latency and complexity. The platform aims to support high-scale analytical workloads, such as processing trillions of records for real-time decision-making in sectors like telecom and financial services.</p></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-28</span>
+    </div>
+    <h3><a href="https://ocient.com/blog/the-future-of-ai-is-being-built-on-data-not-hype/" target="_blank" rel="noopener">The future of AI is being built on data—not hype</a></h3>
+    
+    <div class="summary"><p>Ocient asserts that sustainable AI success depends on high-velocity data ingestion and infrastructure rather than specific LLM selection. The core technical differentiator highlighted is Ocient's <strong>Compute Adjacent Architecture™</strong>, which is designed to maximize throughput and eliminate bottlenecks by keeping compute resources physically or logically close to the data. The company claims this architecture provides the necessary scalability and performance to support real-time AI analytics and large-scale data pipelines.</p></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <span>blog</span>
+      <span> · 2026-12-28</span>
+    </div>
+    <h3><a href="https://ocient.com/blog/solving-zero-trust-in-government-agencies/" target="_blank" rel="noopener">Solving zero trust in government agencies</a></h3>
+    
+    <div class="summary"><p>Ocient positions its Hyperscale Data Warehouse as the analytical backbone required to support the real-time and historical data demands of Zero Trust architectures.</p>
+<ul>
+<li>The Ocient Hyperscale Data Warehouse is optimized for real-time querying and active analysis of petabyte-scale datasets containing trillions of records.</li>
+<li>The platform supports both cloud and on-premises deployments to address government data residency and compliance requirements while maintaining high-speed analytics.</li>
+<li>Technical capabilities include high-concurrency access for multiple teams, sub-second decision-making for real-time signals, and the ability to ingest diverse formats (telemetry, clickstreams, JSON, etc.) without downsampling or offloading to slow cold storage.</li>
+<li>The architecture enables continuous monitoring and behavioral analytics by keeping massive volumes of historical access and telemetry data instantly queryable via standard SQL and open APIs.</li>
+</ul></div>
+    
+  </div>
   
   <div class="card">
     <div class="meta">
@@ -555,58 +594,6 @@
 <li>Ocient’s architecture allows joining data sources that traditionally reside in separate systems (e.g., security telemetry, transaction ledgers, network flow).</li>
 <li>Customers are discovering use cases beyond initial expectations by joining data in new ways, such as correlating authentication logs with transaction data for fraud detection.</li>
 <li>The platform is deployable on-premises, in private clouds, or air-gapped environments, giving organizations control over their sensitive data and addressing data sovereignty concerns.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-09-24</span>
-    </div>
-    <h3><a href="https://ocient.com/blog/inside-the-ocientaiq-engine-dataflows-are-the-stored-procedures-you-never-have-to-create/" target="_blank" rel="noopener">Inside OcientAIQ™: Dataflows in a unified data platform</a></h3>
-    
-    <div class="summary"><h2>OcientAIQ Dataflows: Imperative Programming in SQL</h2>
-<p>OcientAIQ introduces dataflows, enabling imperative programming directly within SQL. This allows for executing loops, variables, conditionals, and exception handling as a single SQL statement, eliminating the need for application round-trips and simplifying complex analytics.</p>
-<ul>
-<li>Dataflows are anonymous, ad-hoc SQL scripts submitted like queries, differing from traditional stored procedures by not requiring prior creation or residing in a catalog.</li>
-<li>Two dataflow types exist: "query" dataflows return a result set (using <code>RETURN SELECT</code>), while "void" dataflows perform actions like inserts or deletes without returning data.</li>
-<li>Dataflows support variables declared with a <code>@</code> prefix, encompassing all OcientAIQ data types, and offer three expansion modes: <code>@</code> for values, <code>@@</code> for identifiers, and <code>@!</code> for raw text.</li>
-<li>Control flow structures like <code>IF/ELSEIF</code>, <code>WHILE</code>, <code>FOR</code> loops (including iterator-style loops), and exception handling (<code>TRY...EXCEPTION WHEN...THEN</code>) are now available within dataflows, with optional <code>MAX ITERATIONS</code> for loop control.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-09-17</span>
-    </div>
-    <h3><a href="https://ocient.com/blog/what-adtech-ctos-are-learning-about-agentic-ai-infrastructure/" target="_blank" rel="noopener">What AdTech CTOs are learning about agentic AI infrastructure</a></h3>
-    
-    <div class="summary"><p>OcientAIQ offers a new approach to agentic AI infrastructure for AdTech workloads.</p>
-<ul>
-<li>OcientAIQ enables faster and cheaper data processing, with one customer reportedly redirecting cloud spend after migrating file &amp; data delivery processing.</li>
-<li>The platform automatically infers schema and natively types data (e.g., IP addresses) for improved compression and query speed, while a "Data Advisor" agent suggests schema changes.</li>
-<li>A live demo showcased 117 millisecond query response times on 50.6 billion records across 4.41 petabytes, along with real-time enrichment and fully traceable agent actions via SQL query logging.</li>
-<li>OcientAIQ aims to reduce costs associated with agentic AI by minimizing LLM token usage, achieving up to 100x lower costs than competitors in benchmarks and also offering potential savings of 60-70% compared to platforms like Databricks or Snowflake.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <span>blog</span>
-      <span> · 2026-09-08</span>
-    </div>
-    <h3><a href="https://ocient.com/blog/prevention-is-a-data-problem-too/" target="_blank" rel="noopener">Prevention is a data problem too</a></h3>
-    
-    <div class="summary"><p>Ocient argues that cybersecurity is currently over-invested in detection and under-invested in prevention, which shares the same underlying data challenges.</p>
-<ul>
-<li>Preventing breaches requires analyzing multiple disparate data sources – vulnerability scans, asset inventory, network topology, and patch history – to prioritize risks effectively.</li>
-<li>Continuous correlation of credential exposure against historical identity and authentication data is needed, as point-in-time checks are insufficient.</li>
-<li>Detecting misconfiguration drift requires retaining configuration state history to establish a baseline of “normal” behavior.</li>
-<li>Effective attack surface management necessitates retaining and querying long-term historical scan data to identify trends, rather than relying on infrequent snapshots; the OcientAIQ Unified Data Platform is positioned as a solution for these challenges.</li>
 </ul></div>
     
   </div>

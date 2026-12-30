@@ -96,7 +96,7 @@
 </head>
 <body>
   <h1>Cribl, Ocient & XSIAM News & Blog Posts</h1>
-  <p class="generated-at">Generated 2026-12-22 06:03 AM EST</p>
+  <p class="generated-at">Generated 2026-12-30 02:24 PM EST</p>
   <div class="top-bar">
     <p class="index-hint">Showing the 3 most recent from each company — see <a href="cribl/">Cribl</a>, <a href="ocient/">Ocient</a>, and <a href="xsiam/">XSIAM</a> for more.</p>
     <label class="theme-toggle" title="Toggle light/dark theme">
@@ -165,50 +165,40 @@
     <div class="meta">
       <a href="ocient/" class="badge badge-ocient">Ocient</a>
       <span>blog</span>
-      <span> · 2026-12-21</span>
+      <span> · 2026-12-28</span>
     </div>
-    <h2><a href="https://ocient.com/blog/inside-ocientaiq-an-index-of-indexes/" target="_blank" rel="noopener">Inside OcientAIQ: An index of indexes</a></h2>
+    <h2><a href="https://ocient.com/blog/the-performance-gap-no-one-is-talking-about-but-everyone-feels-at-the-2025-gartner-data-analytics-summit/" target="_blank" rel="noopener">The performance gap no one is talking about—but everyone feels at the 2025 Gartner Data &amp; Analytics Summit</a></h2>
     
-    <div class="summary"><p>OcientAIQ version 29 introduces a comprehensive indexing system with two primary types: clustering keys (defined during table creation for data ordering) and secondary indexes (created after table creation for specific predicates).</p>
+    <div class="summary"><p>Ocient highlights the industry shift toward operationalizing AI and "data as a product" through the use of Compute Adjacent Architecture™. This architectural approach is designed to address the performance gaps inherent in legacy monoliths and decentralized frameworks like data mesh by reducing latency and complexity. The platform aims to support high-scale analytical workloads, such as processing trillions of records for real-time decision-making in sectors like telecom and financial services.</p></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <a href="ocient/" class="badge badge-ocient">Ocient</a>
+      <span>blog</span>
+      <span> · 2026-12-28</span>
+    </div>
+    <h2><a href="https://ocient.com/blog/the-future-of-ai-is-being-built-on-data-not-hype/" target="_blank" rel="noopener">The future of AI is being built on data—not hype</a></h2>
+    
+    <div class="summary"><p>Ocient asserts that sustainable AI success depends on high-velocity data ingestion and infrastructure rather than specific LLM selection. The core technical differentiator highlighted is Ocient's <strong>Compute Adjacent Architecture™</strong>, which is designed to maximize throughput and eliminate bottlenecks by keeping compute resources physically or logically close to the data. The company claims this architecture provides the necessary scalability and performance to support real-time AI analytics and large-scale data pipelines.</p></div>
+    
+  </div>
+  
+  <div class="card">
+    <div class="meta">
+      <a href="ocient/" class="badge badge-ocient">Ocient</a>
+      <span>blog</span>
+      <span> · 2026-12-28</span>
+    </div>
+    <h2><a href="https://ocient.com/blog/solving-zero-trust-in-government-agencies/" target="_blank" rel="noopener">Solving zero trust in government agencies</a></h2>
+    
+    <div class="summary"><p>Ocient positions its Hyperscale Data Warehouse as the analytical backbone required to support the real-time and historical data demands of Zero Trust architectures.</p>
 <ul>
-<li>Clustering keys, defined with <code>CLUSTERING INDEX</code>, order rows within segments, optimizing queries filtering on that column, particularly with moderate cardinality (hundreds to thousands of distinct values).</li>
-<li>Secondary indexes, created with <code>CREATE INDEX</code>, offer various types including INVERTED (default for fixed-length columns, supports =, IN, ranges), HASH (for VARCHAR equality), INVERTED REVERSED (for suffix searches on VARCHAR), NGRAM (for substring searches in text), and ZONE_MAP (for skipping segments).</li>
-<li>Indexing arrays and tuples is supported for all types except LSH.  Choosing the right index type depends heavily on the predicate being used (equality, ranges, LIKE, geospatial).</li>
-<li>Index usage can be verified through catalog and index usage statistics, allowing users to confirm if and how indexes are being utilized to accelerate query performance.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <a href="ocient/" class="badge badge-ocient">Ocient</a>
-      <span>blog</span>
-      <span> · 2026-12-18</span>
-    </div>
-    <h2><a href="https://ocient.com/blog/bulk-commercial-data-what-the-seller-gains-when-the-buyer-keeps-the-detail/" target="_blank" rel="noopener">Bulk Commercial Data: What the seller gains when the buyer keeps the detail</a></h2>
-    
-    <div class="summary"><ul>
-<li>OcientAIQ™ Unified Data Platform can attach source identifiers, license references, and ingest times to records during loading, enabling traceability and auditability.</li>
-<li>OcientAIQ™ supports access control through users, groups, and roles, with views limiting data exposure without granting direct table access.</li>
-<li>OcientAIQ's TimeKey®-based retention policies automate data removal based on license terms, and can be applied to extracts, copies, and backups.</li>
-<li>The Grist Mill and Ocient® integration (announced for August 2026) aims to accelerate data onboarding for government users, reducing data engineering efforts and enabling quicker demonstration of data value.</li>
-</ul></div>
-    
-  </div>
-  
-  <div class="card">
-    <div class="meta">
-      <a href="ocient/" class="badge badge-ocient">Ocient</a>
-      <span>blog</span>
-      <span> · 2026-12-15</span>
-    </div>
-    <h2><a href="https://ocient.com/blog/your-kpis-are-green-so-why-are-your-subscribers-still-suffering/" target="_blank" rel="noopener">Your KPIs are green. So why are your subscribers still suffering?</a></h2>
-    
-    <div class="summary"><ul>
-<li>Ocient introduces a new capability to analyze network performance at the <em>per-subscriber</em> level, moving beyond traditional cell-level KPI averages.</li>
-<li>The core technical claim is the ability to ingest and analyze <em>every</em> network trace record continuously, enabling a complete view of subscriber experience without sampling or aggregation.</li>
-<li>This is achieved via the <em>OcientAIQ™ Unified Data Platform</em>, designed for high-velocity data ingestion (millions of records per second), full-record retention, and SQL-based querying – priced per core without metered access.</li>
-<li>A new association method rolls up data into one record per subscriber, per cell, every five minutes, eliminating the need for complex session stitching and allowing AI agents to analyze the comprehensive dataset.</li>
+<li>The Ocient Hyperscale Data Warehouse is optimized for real-time querying and active analysis of petabyte-scale datasets containing trillions of records.</li>
+<li>The platform supports both cloud and on-premises deployments to address government data residency and compliance requirements while maintaining high-speed analytics.</li>
+<li>Technical capabilities include high-concurrency access for multiple teams, sub-second decision-making for real-time signals, and the ability to ingest diverse formats (telemetry, clickstreams, JSON, etc.) without downsampling or offloading to slow cold storage.</li>
+<li>The architecture enables continuous monitoring and behavioral analytics by keeping massive volumes of historical access and telemetry data instantly queryable via standard SQL and open APIs.</li>
 </ul></div>
     
   </div>
